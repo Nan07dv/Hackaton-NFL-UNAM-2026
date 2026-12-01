@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { headerStrategy as Header, sectionStrategies } from './strategies/display'
 import { localeStrategies, type Lang } from './strategies/locale'
 import { END_PAUSE_MS, FRAME_MS, stepStrategies } from './strategies/step'
+import { teamName } from './teams'
 import type { GameData, GameSummary, ViewModel } from './types'
 
 export default function App() {
@@ -51,7 +52,7 @@ export default function App() {
           <button key={g.gameId} onClick={() => setGameId(g.gameId)}
             className={`rounded-lg p-2 text-left text-sm ${g.gameId === gameId ? 'bg-blue-900 ring-2 ring-blue-500' : 'bg-slate-800 hover:bg-slate-700'}`}>
             <div className="text-xs text-slate-400">{loc.date(g.gameDate)} - {g.gameTimeEastern.slice(0, 5)} ET{' \u00b7 '}{loc.t.week} {g.week}</div>
-            <div className="font-semibold"><span className="text-blue-400">{g.homeTeamAbbr}</span> vs <span className="text-red-400">{g.visitorTeamAbbr}</span></div>
+            <div className="font-semibold"><span className="text-blue-400">{teamName(g.homeTeamAbbr)}</span> vs <span className="text-red-400">{teamName(g.visitorTeamAbbr)}</span></div>
           </button>
         ))}
       </div>
@@ -65,7 +66,7 @@ export default function App() {
   if (!data) return shell(<div className="p-6">{loc.t.loading}</div>)
   const play = data.plays[idx]
   const track = data.tracks[String(play.playId)]
-  const vm: ViewModel = { game: data.game, players: data.players, play, track, frameIdx, loc, frame: track.frames[Math.min(frameIdx, track.frames.length - 1)] }
+  const vm: ViewModel = { game: data.game, players: data.players, play, track, frameIdx, loc, stats: data.stats?.[idx], frame: track.frames[Math.min(frameIdx, track.frames.length - 1)] }
   const btn = 'rounded-lg bg-slate-700 px-4 py-2 disabled:opacity-40'
 
   return shell(

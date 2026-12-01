@@ -10,7 +10,14 @@ export interface Play {
   absoluteYardlineNumber: number; description: string
 }
 export interface Track { ids: number[]; teams: string[]; direction: 'left' | 'right'; frames: Frame[]; events: [number, string][] }
-export interface GameData { game: Game; players: Record<string, Player>; plays: Play[]; tracks: Record<string, Track> }
-export interface ViewModel { game: Game; players: Record<string, Player>; play: Play; track: Track; frame: Frame; frameIdx: number; loc: LocaleStrategy }
+// Contadores acumulados por equipo hasta una jugada (inclusive); solo cuentan jugadas de pase
+export interface TeamStats {
+  yards: number; plays: number; firstDowns: number; possessions: number; passAtt: number; comp: number; sacks: number
+  ints: number; fumblesLost: number; thirdAtt: number; thirdConv: number; successes: number; penalties: number; penaltyYards: number
+}
+export interface GameStats { home: TeamStats; away: TeamStats }
+export interface GameData { game: Game; players: Record<string, Player>; plays: Play[]; stats?: GameStats[]; tracks: Record<string, Track> }
+export interface ViewModel { game: Game; players: Record<string, Player>; play: Play; track: Track; frame: Frame; frameIdx: number; loc: LocaleStrategy; stats?: GameStats }
 
 export interface GameSummary { gameId: number; week: number; gameDate: string; gameTimeEastern: string; homeTeamAbbr: string; visitorTeamAbbr: string }
+

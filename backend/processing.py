@@ -1,4 +1,4 @@
-﻿"""Procesamiento del juego con patron Strategy: cada estrategia produce una parte de la respuesta."""
+"""Procesamiento del juego con patron Strategy: cada estrategia produce una parte de la respuesta."""
 import re
 from abc import ABC, abstractmethod
 from functools import lru_cache
@@ -50,6 +50,12 @@ class RosterStrategy(Strategy):
         return out
 
 
+def game_plays(ctx) -> pd.DataFrame:
+    """Jugadas del juego que tienen tracking, en orden cronologico."""
+    pl = ctx["plays"]
+    return pl[(pl.gameId == ctx["gameId"]) & pl.playId.isin(ctx["tracking"].playId.unique())].sort_values("playId")
+
+
 class PlaysStrategy(Strategy):
     key = "plays"
     FIELDS = ["playId", "quarter", "down", "yardsToGo", "possessionTeam", "defensiveTeam", "gameClock",
@@ -58,14 +64,67 @@ class PlaysStrategy(Strategy):
               "dropBackType", "absoluteYardlineNumber"]
 
     def process(self, ctx):
-        pl = ctx["plays"]
-        pl = pl[(pl.gameId == ctx["gameId"]) & pl.playId.isin(ctx["tracking"].playId.unique())].sort_values("playId")
         out = []
-        for _, r in pl.iterrows():
+        for _, r in game_plays(ctx).iterrows():
             d = {k: clean(r[k]) for k in self.FIELDS}
             # Quita el texto entre parentesis de la descripcion
             d["description"] = re.sub(r"\s+", " ", re.sub(r"\([^)]*\)", "", r.playDescription)).strip()
             out.append(d)
+        return out
+
+
+COUNTERS = ["yards", "plays", "firstDowns", "possessions", "passAtt", "comp", "sacks", "ints",
+            "fumblesLost", "thirdAtt", "thirdConv", "successes", "penalties", "penaltyYards"]
+SUCCESS_SHARE = {1: 0.4, 2: 0.6, 3: 1.0, 4: 1.0}  # fraccion de yardas por ganar que hace exitosa la jugada
+FUMBLE_LOST = re.compile(r"(?i:fumbles).*?(?i:recovered by) ([A-Z]{2,3})-")
+# Castigos aceptados: "PENALTY on TB-C.Davis, Defensive Holding, 5 yards" (los declinados/compensados van en minuscula)
+PENALTY = re.compile(r"PENALTY on ([A-Z]{2,3})(?:-[^,]*)?, [^,]*, (-?\d+) yards?")
+
+
+class StatsStrategy(Strategy):
+    """Contadores acumulados por equipo hasta cada jugada (inclusive), alineados con `plays`.
+
+    El dataset solo trae jugadas de pase, no el partido completo.
+    Las yardas siguen la convencion de la NFL: yardas netas de pase (sacks restan) sin castigos, y las jugadas
+    anuladas ("No Play") no cuentan como jugada ni suman yardas. Los castigos se llevan aparte.
+    Los primeros downs si incluyen los obtenidos por castigo (p. ej. interferencia de pase defensiva).
+    """
+    key = "stats"
+
+    def process(self, ctx):
+        g = ctx["games"].loc[ctx["games"].gameId == ctx["gameId"]].iloc[0]
+        sides = {g.homeTeamAbbr: "home", g.visitorTeamAbbr: "away"}
+        acc = {s: dict.fromkeys(COUNTERS, 0) for s in sides.values()}
+        out, prev_team = [], None
+        for r in game_plays(ctx).itertuples():
+            side = sides.get(r.possessionTeam)
+            if side:
+                a, desc, res, togo = acc[side], r.playDescription or "", r.passResult, r.yardsToGo
+                if r.possessionTeam != prev_team:
+                    a["possessions"] += 1
+                    prev_team = r.possessionTeam
+                td = "TOUCHDOWN" in desc and "NULLIFIED" not in desc
+                if r.playResult >= togo and res != "IN" and not td:
+                    a["firstDowns"] += 1
+                if "No Play" not in desc:
+                    gained = 0 if pd.isna(r.prePenaltyPlayResult) else r.prePenaltyPlayResult
+                    a["yards"] += int(gained)
+                    a["plays"] += 1
+                    a["passAtt"] += res in ("C", "I", "IN")
+                    a["comp"] += res == "C"
+                    a["sacks"] += res == "S"
+                    a["ints"] += res == "IN"
+                    m = FUMBLE_LOST.search(desc)
+                    a["fumblesLost"] += bool(m and m.group(1) != r.possessionTeam)
+                    a["successes"] += int(res != "IN" and gained >= SUCCESS_SHARE.get(int(r.down), 1.0) * togo)
+                    if r.down == 3:
+                        a["thirdAtt"] += 1
+                        a["thirdConv"] += int(res != "IN" and r.playResult >= togo)
+            for team, yds in PENALTY.findall(r.playDescription or ""):  # castigo en contra del equipo infractor
+                if team in sides:
+                    acc[sides[team]]["penalties"] += 1
+                    acc[sides[team]]["penaltyYards"] += abs(int(yds))
+            out.append({s: dict(v) for s, v in acc.items()})
         return out
 
 
@@ -89,7 +148,7 @@ class TrackingStrategy(Strategy):
         return out
 
 
-STRATEGIES: list[Strategy] = [GameInfoStrategy(), RosterStrategy(), PlaysStrategy(), TrackingStrategy()]
+STRATEGIES: list[Strategy] = [GameInfoStrategy(), RosterStrategy(), PlaysStrategy(), StatsStrategy(), TrackingStrategy()]
 
 
 @lru_cache(maxsize=1)

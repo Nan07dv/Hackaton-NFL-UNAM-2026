@@ -1,6 +1,8 @@
 // Strategies de visualizacion (patron Strategy): cada seccion y cada tipo de punto define como se muestra.
-import type { FC } from 'react'
+import { Fragment, type FC } from 'react'
+import { computeMetrics, computeVerdict, leader, offenseSummary, type Side as Side2 } from '../analysis'
 import { ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis } from 'recharts'
+import { teamName } from '../teams'
 import type { ViewModel } from '../types'
 
 type Side = 'home' | 'away' | 'ball'
@@ -25,18 +27,27 @@ const Header: FC<{ vm: ViewModel }> = ({ vm }) => (
     </div>
     <div className="text-center text-3xl font-bold">Q{vm.play.quarter}{SEP}{vm.play.gameClock}</div>
     <div className="mt-2 flex justify-around text-center">
-      <div><div className="text-2xl font-bold text-blue-500">{vm.game.homeTeamAbbr}</div><div className="text-4xl font-extrabold">{vm.play.preSnapHomeScore}</div></div>
-      <div><div className="text-2xl font-bold text-red-500">{vm.game.visitorTeamAbbr}</div><div className="text-4xl font-extrabold">{vm.play.preSnapVisitorScore}</div></div>
+      <div><div className="text-2xl font-bold text-blue-500">{teamName(vm.game.homeTeamAbbr)}</div><div className="text-4xl font-extrabold">{vm.play.preSnapHomeScore}</div></div>
+      <div><div className="text-2xl font-bold text-red-500">{teamName(vm.game.visitorTeamAbbr)}</div><div className="text-4xl font-extrabold">{vm.play.preSnapVisitorScore}</div></div>
     </div>
   </section>
 )
+
+// Nombre completo de cada posicion (en ingles en ambos idiomas)
+const POSITIONS: Record<string, string> = {
+  QB: 'Quarterback', RB: 'Running Back', FB: 'Fullback', WR: 'Wide Receiver', TE: 'Tight End',
+  T: 'Tackle', G: 'Guard', C: 'Center', DE: 'Defensive End', DT: 'Defensive Tackle', NT: 'Nose Tackle',
+  OLB: 'Outside Linebacker', ILB: 'Inside Linebacker', MLB: 'Middle Linebacker', LB: 'Linebacker',
+  CB: 'Cornerback', FS: 'Free Safety', SS: 'Strong Safety', DB: 'Defensive Back',
+}
+const posName = (pos?: string) => (pos && POSITIONS[pos]) ?? pos
 
 interface Pt { x: number; y: number; jersey?: number; name?: string; pos?: string; color: string }
 // Tooltip: numero del jugador con el color de su equipo (el balon no muestra nada)
 const PlayerTip = ({ active, payload }: { active?: boolean; payload?: readonly { payload?: Pt }[] }) => {
   const pt = payload?.[0]?.payload
   if (!active || !pt || pt.jersey == null) return null
-  return <div className="rounded px-2 py-1 text-sm font-bold text-white shadow" style={{ background: pt.color }}>#{pt.jersey} {pt.name}<div className="text-xs font-normal">{pt.pos}</div></div>
+  return <div className="rounded px-2 py-1 text-sm font-bold text-white shadow" style={{ background: pt.color }}>#{pt.jersey} {pt.name}<div className="text-xs font-normal">{posName(pt.pos)}</div></div>
 }
 
 const Field: FC<{ vm: ViewModel }> = ({ vm }) => {
@@ -92,7 +103,7 @@ const TeamPanel: FC<{ vm: ViewModel; side: 'home' | 'away' }> = ({ vm, side }) =
     : `${loc.t.defense}: ${v(p.personnelD)}${SEP}${v(p.pff_passCoverage)} (${v(p.pff_passCoverageType)})${SEP}${loc.t.box}: ${v(p.defendersInBox)}`
   return (
     <section className={card}>
-      <h3 className="mb-1 text-lg font-bold" style={{ color }}>{abbr}</h3>
+      <h3 className="mb-1 text-lg font-bold" style={{ color }}>{teamName(abbr)}</h3>
       <div className="mb-2 text-sm text-slate-300">{scheme}</div>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2">
         {vm.track.ids.map((id, i) => {
@@ -102,13 +113,79 @@ const TeamPanel: FC<{ vm: ViewModel; side: 'home' | 'away' }> = ({ vm, side }) =
           return (
             <div key={id} className="rounded-lg border-l-4 bg-slate-900 p-2 text-xs" style={{ borderColor: color }}>
               <b className="text-sm">#{pl.jersey} {pl.name}</b><br />
-              {pl.pos}<br />
+              {posName(pl.pos)}<br />
               {loc.height(pl.height)}{SEP}{loc.weight(pl.weight)}<br />
               {pl.college}<br />
             </div>
           )
         })}
       </div>
+    </section>
+  )
+}
+
+// Analisis acumulado: quien domina, tabla de indicadores y descripcion del ataque de cada equipo
+const Dominance: FC<{ vm: ViewModel }> = ({ vm }) => {
+  const { stats, game, play, loc } = vm
+  if (!stats) return null
+  const metrics = computeMetrics(stats)
+  if (!metrics.length) return null
+  const verdict = computeVerdict(metrics, stats)
+  const name: Record<Side2, string> = { home: teamName(game.homeTeamAbbr), away: teamName(game.visitorTeamAbbr) }
+  const other = (s: Side2): Side2 => (s === 'home' ? 'away' : 'home')
+  const scoreLeader: Side2 | null = play.preSnapHomeScore === play.preSnapVisitorScore ? null
+    : play.preSnapHomeScore > play.preSnapVisitorScore ? 'home' : 'away'
+  const lead = verdict?.leader ?? null
+  const reasons = verdict && lead ? verdict.lagging.slice(0, 3)
+    .map((m) => `${loc.a.metric[m.id].toLowerCase()} (${lead === 'home' ? m.awayText : m.homeText} vs ${lead === 'home' ? m.homeText : m.awayText})`).join(', ') : ''
+  const sides: Side2[] = ['home', 'away']
+  return (
+    <section className={card}>
+      <h3 className="text-lg font-bold">{loc.a.title}</h3>
+      <p className="mb-3 text-xs text-slate-400">{loc.a.subtitle}</p>
+      {verdict && (
+        <div className="mb-3 rounded-lg bg-slate-900 p-3 text-sm">
+          <div className="font-semibold">
+            {lead && verdict.level !== 'even'
+              ? loc.a.verdict(name[lead], verdict.level, verdict.wins[lead], verdict.total)
+              : loc.a.even(verdict.wins.home, verdict.total)}
+          </div>
+          {lead && scoreLeader && scoreLeader !== lead && <div className="mt-1 text-amber-400">{loc.a.scoreNote(name[scoreLeader], name[lead])}</div>}
+          {lead && reasons && <div className="mt-1 text-slate-300">{loc.a.struggle(name[other(lead)], reasons)}</div>}
+        </div>
+      )}
+      <div className="grid grid-cols-[1fr_auto_1fr] gap-x-4 gap-y-1 text-center text-sm">
+        <div className="font-bold" style={{ color: pointStrategies.home.color }}>{name.home}</div><div />
+        <div className="font-bold" style={{ color: pointStrategies.away.color }}>{name.away}</div>
+        {metrics.map((m) => {
+          const l = leader(m)
+          const cls = (s: Side2) => (l === s ? 'font-bold text-white' : 'text-slate-400')
+          return (
+            <Fragment key={m.id}>
+              <div className={cls('home')}>{m.homeText}</div>
+              <div className={label}>{loc.a.metric[m.id]}</div>
+              <div className={cls('away')}>{m.awayText}</div>
+            </Fragment>
+          )
+        })}
+      </div>
+      {sides.some((s) => offenseSummary(stats[s])) && (
+        <div className="mt-4">
+          <h4 className="mb-2 font-semibold">{loc.a.offenseTitle}</h4>
+          <div className="grid grid-cols-2 gap-4 text-sm">
+            {sides.map((s) => {
+              const o = offenseSummary(stats[s])
+              if (!o) return <div key={s} />
+              return (
+                <div key={s} className="rounded-lg border-l-4 bg-slate-900 p-3" style={{ borderColor: pointStrategies[s].color }}>
+                  <div>{loc.a.offenseLine(name[s], o.ypp, o.success)}</div>
+                  <ul className="mt-1 list-disc pl-5 text-slate-300">{o.notes.map((n) => <li key={n.id}>{loc.a.note(n)}</li>)}</ul>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      )}
     </section>
   )
 }
@@ -122,5 +199,6 @@ export const headerStrategy = Header
 export const sectionStrategies: { id: string; Component: FC<{ vm: ViewModel }> }[] = [
   { id: 'field', Component: Field },
   { id: 'results', Component: Results },
+  { id: 'dominance', Component: Dominance },
   { id: 'teams', Component: Teams },
 ]
