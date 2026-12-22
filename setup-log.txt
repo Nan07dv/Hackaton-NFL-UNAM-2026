@@ -1,61 +1,100 @@
 
-===== setup 2026-11-19 21:34:35 =====
-21:34:04 Sistema detectado: windows x64  |  Python del arranque: 3.13.1
-21:34:35     Creando proyecto en: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-21:34:35 MODO: instalación  |  versión del script: 2026-11-16  |  argumentos: (ninguno)
-21:34:35 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
-21:34:35 WINDOWS: build 26200  |  administrador: False
-21:34:35 PYTHON: 3.13.1 (C:\Users\Nancy\AppData\Local\Programs\Python\Python313\python.exe)
-21:34:35 USUARIO: Nancy  |  carpeta actual: C:\Users\Nancy\Downloads\plantilla-hackathon\plantilla-hackathon
-21:34:35 PROYECTO: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026  |  largo de ruta: 68  |  espacios: False  |  no ASCII: False
-21:34:35 DISCO LIBRE: 71.9 GB
-21:34:35 PROXY: ninguno
-21:34:35 Proyecto: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-21:34:35 
+===== setup 2026-11-26 17:28:18 =====
+17:28:18 Sistema detectado: windows x64  |  Python del arranque: 3.13.1
+17:28:18 MODO: instalación  |  versión del script: 2026-11-16  |  argumentos: (ninguno)
+17:28:18 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
+17:28:18 WINDOWS: build 26200  |  administrador: False
+17:28:18 PYTHON: 3.13.1 (N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe)
+17:28:18 USUARIO: delva  |  carpeta actual: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:28:18 PROYECTO: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026  |  largo de ruta: 52  |  espacios: False  |  no ASCII: False
+17:28:18 DISCO LIBRE: 499.5 GB
+17:28:18 PROXY: ninguno
+17:28:18 Proyecto: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:28:18 
 [1/8] Preparando carpetas
-21:34:35     Reglas de Kiro instaladas en .kiro/steering/rules.md
-21:34:35 
+17:28:18 
 [2/8] Instalando uv 0.11.19
-21:34:35 descargando https://astral.sh/uv/0.11.19/install.ps1
-21:34:36 $ powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.cache\downloads\uv-install.ps1
-21:34:40 downloading uv 0.11.19 (x86_64-pc-windows-msvc)
-installing to C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\uv
+17:28:18 descargando https://astral.sh/uv/0.11.19/install.ps1
+17:28:19 $ powershell -NoProfile -ExecutionPolicy Bypass -File N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.cache\downloads\uv-install.ps1
+17:28:28 downloading uv 0.11.19 (x86_64-pc-windows-msvc)
+installing to N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv
   uv.exe
   uvx.exe
   uvw.exe
 everything's installed!
-21:34:43     uv 0.11.19 instalado en .tools/uv
-21:34:43 
+17:28:30     uv 0.11.19 instalado en .tools/uv
+17:28:30 
 [3/8] Instalando Python 3.12.12 y creando .venv
-21:34:43 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\uv\uv.exe python install 3.12.12 --no-bin --no-registry
-21:34:54 Downloading cpython-3.12.12-windows-x86_64-none (download) (20.8MiB)
+17:28:30 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe python install 3.12.12 --no-bin --no-registry
+17:28:47 Downloading cpython-3.12.12-windows-x86_64-none (download) (20.8MiB)
  Downloaded cpython-3.12.12-windows-x86_64-none (download)
-Installed Python 3.12.12 in 10.53s
+Installed Python 3.12.12 in 16.50s
  + cpython-3.12.12-windows-x86_64-none
-21:34:54     Python 3.12.12 disponible en .tools/python
-21:34:54 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\uv\uv.exe venv --python 3.12.12 C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv
-21:34:54 Using CPython 3.12.12
+17:28:47     Python 3.12.12 disponible en .tools/python
+17:28:47     .venv roto o de otra versión (3.13.1): se reconstruye
+17:28:47 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe venv --python 3.12.12 N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv
+17:28:48 Using CPython 3.12.12
+Creating virtual environment at: .venv
+error: Failed to create virtual environment
+  Caused by: A directory already exists at: .venv
+
+hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing directory
+17:28:48 
+ERROR: No se pudo crear .venv
+    Salida:
+      Using CPython 3.12.12
+      Creating virtual environment at: .venv
+      error: Failed to create virtual environment
+        Caused by: A directory already exists at: .venv
+      
+      hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing directory
+17:28:48 QUÉ HACER: Borra la carpeta .venv y vuelve a correr.
+17:28:48 FIN con código de salida 1
+
+===== setup 2026-11-26 17:29:22 =====
+17:29:22 Sistema detectado: windows x64  |  Python del arranque: 3.13.1
+17:29:22 MODO: instalación  |  versión del script: 2026-11-16  |  argumentos: (ninguno)
+17:29:22 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
+17:29:22 WINDOWS: build 26200  |  administrador: False
+17:29:22 PYTHON: 3.13.1 (C:\Users\delva\AppData\Local\Programs\Python\Python313\python.exe)
+17:29:22 USUARIO: delva  |  carpeta actual: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:29:22 PROYECTO: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026  |  largo de ruta: 52  |  espacios: False  |  no ASCII: False
+17:29:22 DISCO LIBRE: 499.4 GB
+17:29:22 PROXY: ninguno
+17:29:22 Proyecto: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:29:22 
+[1/8] Preparando carpetas
+17:29:22 
+[2/8] Instalando uv 0.11.19
+17:29:22     uv 0.11.19 ya instalado
+17:29:22 
+[3/8] Instalando Python 3.12.12 y creando .venv
+17:29:22 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe python install 3.12.12 --no-bin --no-registry
+17:29:22 Python 3.12.12 is already installed
+17:29:22     Python 3.12.12 disponible en .tools/python
+17:29:22 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe venv --python 3.12.12 N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv
+17:29:22 Using CPython 3.12.12
 Creating virtual environment at: .venv
 Activate with: .venv\Scripts\activate
-21:34:54     .venv creado
-21:34:54 
+17:29:22     .venv creado
+17:29:22 
 [4/8] Instalando dependencias de Python (una sola resolución, solo ruedas)
-21:34:54 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\uv\uv.exe pip install --python C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe --only-binary :all: --require-hashes -r C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\requirements.lock
-21:35:23 Resolved 57 packages in 2.16s
-Downloading pandas (11.0MiB)
+17:29:22 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe pip install --python N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe --only-binary :all: --require-hashes -r N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\requirements.lock
+17:29:53 Resolved 57 packages in 3.45s
 Downloading numpy (12.0MiB)
+Downloading pydantic-core (1.9MiB)
 Downloading cryptography (3.6MiB)
 Downloading pywin32 (6.6MiB)
+Downloading pandas (11.0MiB)
 Downloading botocore (15.5MiB)
-Downloading pydantic-core (1.9MiB)
  Downloaded pydantic-core
  Downloaded cryptography
- Downloaded numpy
  Downloaded pywin32
+ Downloaded numpy
  Downloaded pandas
  Downloaded botocore
-Prepared 57 packages in 21.34s
-Installed 57 packages in 3.84s
+Prepared 57 packages in 23.99s
+Installed 57 packages in 2.89s
  + annotated-types==0.8.0
  + anyio==4.16.0
  + attrs==26.1.0
@@ -113,570 +152,971 @@ Installed 57 packages in 3.84s
  + uvicorn==0.34.3
  + watchdog==6.0.0
  + wrapt==2.5.2
-21:35:23     Dependencias de Python instaladas desde el archivo de bloqueo
-21:35:23 
+17:29:53     Dependencias de Python instaladas desde el archivo de bloqueo
+17:29:53 
 [5/8] Descargando Node 22.23.1 portátil y verificando SHA-256
-21:35:23 descargando https://nodejs.org/dist/v22.23.1/SHASUMS256.txt
-21:35:23 descargando https://nodejs.org/dist/v22.23.1/node-v22.23.1-win-x64.zip
-21:35:25     Suma SHA-256 verificada
-21:35:33     Node v22.23.1 instalado en .tools/node
-21:35:33 
+17:29:53 descargando https://nodejs.org/dist/v22.23.1/SHASUMS256.txt
+17:29:54 descargando https://nodejs.org/dist/v22.23.1/node-v22.23.1-win-x64.zip
+17:30:01     Suma SHA-256 verificada
+17:30:06     Node v22.23.1 instalado en .tools/node
+17:30:06 
 [6/8] Instalando dependencias del frontend (npm ci)
-21:35:33 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\node\npm.cmd ci --ignore-scripts
-21:37:31 
-added 173 packages in 2m
-21:37:31     Dependencias del frontend instaladas con npm ci --ignore-scripts
-21:37:31 
+17:30:06 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\node\npm.cmd ci --ignore-scripts
+17:31:10 
+added 173 packages in 59s
+17:31:10     Dependencias del frontend instaladas con npm ci --ignore-scripts
+17:31:10 
 [7/8] Comprobando todo
-21:37:46 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\uv\uv.exe pip check --python C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe
-21:37:47 Checked 57 packages in 38ms
+17:31:12 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe pip check --python N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe
+17:31:12 Checked 57 packages in 7ms
 All installed packages are compatible
-21:37:47 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
-21:38:10 
-21:38:10   Pieza              Esperado                            Encontrado      Estado
-21:38:10   -----------------  ----------------------------------  --------------  ------
-21:38:10   uv                 0.11.19                             0.11.19         OK    
-21:38:10   Python (.venv)     3.12.12                             3.12.12         OK    
-21:38:10   Node               v22.23.1                            v22.23.1        OK    
-21:38:10   npm                10.x                                10.9.8          OK    
-21:38:10   Paquetes Python    9 fijos                             9 coinciden     OK    
-21:38:10   Paquetes npm       12 fijos                            12 coinciden    OK    
-21:38:10   pip check          sin conflictos                      sin conflictos  OK    
-21:38:10   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK    
-21:38:10 
+17:31:12 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
+17:31:22 
+17:31:22   Pieza              Esperado                            Encontrado      Estado
+17:31:22   -----------------  ----------------------------------  --------------  ------
+17:31:22   uv                 0.11.19                             0.11.19         OK    
+17:31:22   Python (.venv)     3.12.12                             3.12.12         OK    
+17:31:22   Node               v22.23.1                            v22.23.1        OK    
+17:31:22   npm                10.x                                10.9.8          OK    
+17:31:22   Paquetes Python    9 fijos                             9 coinciden     OK    
+17:31:22   Paquetes npm       12 fijos                            12 coinciden    OK    
+17:31:22   pip check          sin conflictos                      sin conflictos  OK    
+17:31:22   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK    
+17:31:22 
 [8/8] Resultado
-21:38:10 
+17:31:22 
 TODO OK. Tu proyecto está en:
-  C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
+  N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
 Trabaja dentro de esa carpeta. Cuando termines, corre:  .\.hackathon\setup.cmd --entregar
-21:38:10 FIN con código de salida 0
+17:31:22 FIN con código de salida 0
 
-===== setup 2026-11-19 21:41:01 =====
-21:41:01 Sistema detectado: windows x64  |  Python del arranque: 3.12.12
-21:41:01 MODO: check  |  versión del script: 2026-11-16  |  argumentos: --check
-21:41:01 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
-21:41:01 WINDOWS: build 26200  |  administrador: False
-21:41:01 PYTHON: 3.12.12 (C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe)
-21:41:01 USUARIO: Nancy  |  carpeta actual: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-21:41:01 PROYECTO: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026  |  largo de ruta: 68  |  espacios: False  |  no ASCII: False
-21:41:01 DISCO LIBRE: 71.5 GB
-21:41:01 PROXY: ninguno
-21:41:01 Proyecto: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-21:41:01 
+===== setup 2026-11-26 17:31:42 =====
+17:31:42 Sistema detectado: windows x64  |  Python del arranque: 3.12.12
+17:31:42 MODO: check  |  versión del script: 2026-11-16  |  argumentos: --check
+17:31:42 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
+17:31:42 WINDOWS: build 26200  |  administrador: False
+17:31:42 PYTHON: 3.12.12 (N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe)
+17:31:42 USUARIO: delva  |  carpeta actual: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:31:42 PROYECTO: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026  |  largo de ruta: 52  |  espacios: False  |  no ASCII: False
+17:31:42 DISCO LIBRE: 498.9 GB
+17:31:42 PROXY: ninguno
+17:31:42 Proyecto: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:31:42 
 Validando (no se descarga ni instala nada)...
-21:41:05 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\uv\uv.exe pip check --python C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe
-21:41:05 Checked 57 packages in 23ms
+17:31:43 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe pip check --python N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe
+17:31:43 Checked 57 packages in 12ms
 All installed packages are compatible
-21:41:05 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
-21:41:10 
-21:41:10   Pieza              Esperado                            Encontrado      Estado
-21:41:10   -----------------  ----------------------------------  --------------  ------
-21:41:10   uv                 0.11.19                             0.11.19         OK    
-21:41:10   Python (.venv)     3.12.12                             3.12.12         OK    
-21:41:10   Node               v22.23.1                            v22.23.1        OK    
-21:41:10   npm                10.x                                10.9.8          OK    
-21:41:10   Paquetes Python    9 fijos                             9 coinciden     OK    
-21:41:10   Paquetes npm       12 fijos                            12 coinciden    OK    
-21:41:10   pip check          sin conflictos                      sin conflictos  OK    
-21:41:10   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK    
-21:41:10 
+17:31:43 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
+17:31:47 
+17:31:47   Pieza              Esperado                            Encontrado      Estado
+17:31:47   -----------------  ----------------------------------  --------------  ------
+17:31:47   uv                 0.11.19                             0.11.19         OK    
+17:31:47   Python (.venv)     3.12.12                             3.12.12         OK    
+17:31:47   Node               v22.23.1                            v22.23.1        OK    
+17:31:47   npm                10.x                                10.9.8          OK    
+17:31:47   Paquetes Python    9 fijos                             9 coinciden     OK    
+17:31:47   Paquetes npm       12 fijos                            12 coinciden    OK    
+17:31:47   pip check          sin conflictos                      sin conflictos  OK    
+17:31:47   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK    
+17:31:47 
 Revisando desviaciones del stack...
-21:41:11 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
-21:41:12 
-21:41:12     El proyecto sigue el stack del evento
-21:41:12 
+17:31:48 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
+17:31:50 
+17:31:50     El proyecto sigue el stack del evento
+17:31:50 
 RESULTADO: TODO OK, puedes entregar.
-21:41:12 FIN con código de salida 0
+17:31:50 FIN con código de salida 0
 
-===== setup 2026-11-20 09:37:35 =====
-09:37:35 Sistema detectado: windows x64  |  Python del arranque: 3.12.12
-09:37:35 MODO: check  |  versión del script: 2026-11-16  |  argumentos: --check
-09:37:35 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
-09:37:35 WINDOWS: build 26200  |  administrador: False
-09:37:35 PYTHON: 3.12.12 (C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe)
-09:37:35 USUARIO: Nancy  |  carpeta actual: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-09:37:35 PROYECTO: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026  |  largo de ruta: 68  |  espacios: False  |  no ASCII: False
-09:37:35 DISCO LIBRE: 71.5 GB
-09:37:35 PROXY: ninguno
-09:37:35 Proyecto: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-09:37:35 
+===== setup 2026-11-26 17:35:59 =====
+17:35:59 Sistema detectado: windows x64  |  Python del arranque: 3.13.1
+17:35:59 MODO: check  |  versión del script: 2026-11-16  |  argumentos: --check
+17:35:59 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
+17:35:59 WINDOWS: build 26200  |  administrador: False
+17:35:59 PYTHON: 3.13.1 (N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe)
+17:35:59 USUARIO: delva  |  carpeta actual: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:35:59 PROYECTO: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026  |  largo de ruta: 52  |  espacios: False  |  no ASCII: False
+17:35:59 DISCO LIBRE: 498.9 GB
+17:35:59 PROXY: ninguno
+17:35:59 Proyecto: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:35:59 
 Validando (no se descarga ni instala nada)...
-09:37:48 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\uv\uv.exe pip check --python C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe
-09:37:48 Checked 57 packages in 47ms
-All installed packages are compatible
-09:37:48 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
-09:37:55 
-09:37:55   Pieza              Esperado                            Encontrado      Estado
-09:37:55   -----------------  ----------------------------------  --------------  ------
-09:37:55   uv                 0.11.19                             0.11.19         OK    
-09:37:55   Python (.venv)     3.12.12                             3.12.12         OK    
-09:37:55   Node               v22.23.1                            v22.23.1        OK    
-09:37:55   npm                10.x                                10.9.8          OK    
-09:37:55   Paquetes Python    9 fijos                             9 coinciden     OK    
-09:37:55   Paquetes npm       12 fijos                            12 coinciden    OK    
-09:37:55   pip check          sin conflictos                      sin conflictos  OK    
-09:37:55   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK    
-09:37:55 
+17:36:00 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe pip check --python N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe
+17:36:00 Checked 58 packages in 281ms
+Found 8 incompatibilities
+The package `pywin32` was built for a different platform
+The package `pyyaml` was built for a different platform
+The package `numpy` was built for a different platform
+The package `wrapt` was built for a different platform
+The package `pandas` was built for a different platform
+The package `rpds-py` was built for a different platform
+The package `pydantic-core` was built for a different platform
+The package `cffi` was built for a different platform
+17:36:00 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
+17:36:00 Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\pandas\__init__.py", line 32, in <module>
+    raise ImportError(
+        "Unable to import required dependencies:\n" + "\n".join(_missing_dependencies)
+    )
+ImportError: Unable to import required dependencies:
+numpy: Error importing numpy: you should not try to import numpy from
+        its source directory; please exit the numpy source tree, and relaunch
+        your python interpreter from there.
+17:36:00   Pieza              Esperado                            Encontrado      Estado  
+17:36:00   -----------------  ----------------------------------  --------------  --------
+17:36:00   uv                 0.11.19                             0.11.19         OK      
+17:36:01   Python (.venv)     3.12.12                             3.13.1          DISTINTA
+17:36:01   Node               v22.23.1                            v22.23.1        OK      
+17:36:01   npm                10.x                                10.9.8          OK      
+17:36:01   Paquetes Python    9 fijos                             9 coinciden     OK      
+17:36:01   Paquetes npm       12 fijos                            12 coinciden    OK      
+17:36:01   pip check          sin conflictos                      con conflictos  DISTINTA
+17:36:01   Importar paquetes  pandas, fastapi, pydantic, strands  fallan          FALTA   
+17:36:01 
 Revisando desviaciones del stack...
-09:37:55 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
-09:37:56 
-09:37:56     El proyecto sigue el stack del evento
-09:37:56 
-RESULTADO: TODO OK, puedes entregar.
-09:37:56 FIN con código de salida 0
-
-===== setup 2026-11-20 10:38:34 =====
-10:38:34 Sistema detectado: windows x64  |  Python del arranque: 3.12.12
-10:38:34 MODO: check  |  versión del script: 2026-11-16  |  argumentos: --check
-10:38:34 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
-10:38:34 WINDOWS: build 26200  |  administrador: False
-10:38:34 PYTHON: 3.12.12 (C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe)
-10:38:34 USUARIO: Nancy  |  carpeta actual: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-10:38:34 PROYECTO: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026  |  largo de ruta: 68  |  espacios: False  |  no ASCII: False
-10:38:34 DISCO LIBRE: 64.3 GB
-10:38:34 PROXY: ninguno
-10:38:34 Proyecto: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-10:38:34 
-Validando (no se descarga ni instala nada)...
-10:38:44 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\uv\uv.exe pip check --python C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe
-10:38:44 Checked 57 packages in 38ms
-All installed packages are compatible
-10:38:44 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
-10:38:54 
-10:38:54   Pieza              Esperado                            Encontrado      Estado
-10:38:54   -----------------  ----------------------------------  --------------  ------
-10:38:54   uv                 0.11.19                             0.11.19         OK    
-10:38:54   Python (.venv)     3.12.12                             3.12.12         OK    
-10:38:54   Node               v22.23.1                            v22.23.1        OK    
-10:38:54   npm                10.x                                10.9.8          OK    
-10:38:54   Paquetes Python    9 fijos                             9 coinciden     OK    
-10:38:54   Paquetes npm       12 fijos                            12 coinciden    OK    
-10:38:54   pip check          sin conflictos                      sin conflictos  OK    
-10:38:54   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK    
-10:38:54 
-Revisando desviaciones del stack...
-10:38:55 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
-10:38:57 
-10:38:57     El proyecto sigue el stack del evento
-10:38:57 
-RESULTADO: TODO OK, puedes entregar.
-10:38:57 FIN con código de salida 0
-
-===== setup 2026-11-20 11:25:28 =====
-11:25:28 Sistema detectado: windows x64  |  Python del arranque: 3.12.12
-11:25:28 MODO: check  |  versión del script: 2026-11-16  |  argumentos: --check
-11:25:28 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
-11:25:28 WINDOWS: build 26200  |  administrador: False
-11:25:28 PYTHON: 3.12.12 (C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe)
-11:25:28 USUARIO: Nancy  |  carpeta actual: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-11:25:28 PROYECTO: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026  |  largo de ruta: 68  |  espacios: False  |  no ASCII: False
-11:25:28 DISCO LIBRE: 64.1 GB
-11:25:28 PROXY: ninguno
-11:25:28 Proyecto: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-11:25:28 
-Validando (no se descarga ni instala nada)...
-11:25:32   paquete npm distinto: recharts 2.15.4≠3.10.1
-11:25:32   paquete npm distinto: @types/react falta≠18.3.31
-11:25:32   paquete npm distinto: @types/react-dom falta≠18.3.7
-11:25:32   paquete npm distinto: autoprefixer falta≠10.4.21
-11:25:32   paquete npm distinto: tailwindcss falta≠3.4.19
-11:25:32   paquete npm distinto: typescript falta≠5.7.3
-11:25:32 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\uv\uv.exe pip check --python C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe
-11:25:33 Checked 57 packages in 35ms
-All installed packages are compatible
-11:25:33 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
-11:25:39 
-11:25:39   Pieza              Esperado                            Encontrado      Estado  
-11:25:39   -----------------  ----------------------------------  --------------  --------
-11:25:39   uv                 0.11.19                             0.11.19         OK      
-11:25:39   Python (.venv)     3.12.12                             3.12.12         OK      
-11:25:39   Node               v22.23.1                            v22.23.1        OK      
-11:25:39   npm                10.x                                10.9.8          OK      
-11:25:39   Paquetes Python    9 fijos                             9 coinciden     OK      
-11:25:39   Paquetes npm       12 fijos                            6 coinciden     DISTINTA
-11:25:39   pip check          sin conflictos                      sin conflictos  OK      
-11:25:39   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK      
-11:25:39 
-Revisando desviaciones del stack...
-11:25:40 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
-11:25:41 
-11:25:41     El proyecto sigue el stack del evento
-11:25:41 
+17:36:01 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
+17:36:01 Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\backend\main.py", line 2, in <module>
+    from fastapi import FastAPI, HTTPException
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\__init__.py", line 7, in <module>
+    from .applications import FastAPI as FastAPI
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\applications.py", line 16, in <module>
+    from fastapi import routing
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\routing.py", line 24, in <module>
+    from fastapi import params
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\params.py", line 5, in <module>
+    from fastapi.openapi.models import Example
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\openapi\models.py", line 4, in <module>
+    from fastapi._compat import (
+    ...<6 lines>...
+    )
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\_compat.py", line 22, in <module>
+    from fastapi.exceptions import RequestErrorModel
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\exceptions.py", line 3, in <module>
+    from pydantic import BaseModel, create_model
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\pydantic\__init__.py", line 5, in <module>
+    from ._migration import getattr_migration
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\pydantic\_migration.py", line 4, in <module>
+    from .version import version_short
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\pydantic\version.py", line 5, in <module>
+    from pydantic_core import __version__ as __pydantic_core_version__
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\pydantic_core\__init__.py", line 6, in <module>
+    from ._pydantic_core import (
+    ...<22 lines>...
+    )
+ModuleNotFoundError: No module named 'pydantic_core._pydantic_core'
+17:36:01     AVISO: tu proyecto se sale del stack del evento en estas partes:
+17:36:01       * Contrato de despliegue
+17:36:01           - backend/main.py no expone la variable app (FastAPI)
+17:36:01   desviacion [Contrato de despliegue] backend/main.py no expone la variable app (FastAPI)
+17:36:01     Si fue a propósito: AWS no hospedará tu aplicación. Puedes publicarla por tu cuenta y bajo tu riesgo, o subir solo el código.
+17:36:01     Si NO fue a propósito: quita lo que sobra de tu código (y de package.json si es del frontend), borra la carpeta .venv
+17:36:01     y corre  .\.hackathon\setup.cmd  para dejar el entorno igual al stack. Después vuelve a correr --check.
+17:36:01 
 RESULTADO: HAY PROBLEMAS. Corre setup sin --check para repararlos y envía setup.log si persisten.
-11:25:41 FIN con código de salida 1
+17:36:01 FIN con código de salida 1
 
-===== setup 2026-11-20 11:26:01 =====
-11:26:01 Sistema detectado: windows x64  |  Python del arranque: 3.12.12
-11:26:01 MODO: check  |  versión del script: 2026-11-16  |  argumentos: --check
-11:26:01 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
-11:26:01 WINDOWS: build 26200  |  administrador: False
-11:26:01 PYTHON: 3.12.12 (C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe)
-11:26:01 USUARIO: Nancy  |  carpeta actual: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-11:26:01 PROYECTO: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026  |  largo de ruta: 68  |  espacios: False  |  no ASCII: False
-11:26:01 DISCO LIBRE: 64.1 GB
-11:26:01 PROXY: ninguno
-11:26:01 Proyecto: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-11:26:01 
-Validando (no se descarga ni instala nada)...
-11:26:02   paquete npm distinto: recharts 2.15.4≠3.10.1
-11:26:02   paquete npm distinto: @types/react falta≠18.3.31
-11:26:02   paquete npm distinto: @types/react-dom falta≠18.3.7
-11:26:02   paquete npm distinto: autoprefixer falta≠10.4.21
-11:26:02   paquete npm distinto: tailwindcss falta≠3.4.19
-11:26:02   paquete npm distinto: typescript falta≠5.7.3
-11:26:02 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\uv\uv.exe pip check --python C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe
-11:26:02 Checked 57 packages in 5ms
-All installed packages are compatible
-11:26:02 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
-11:26:04 
-11:26:04   Pieza              Esperado                            Encontrado      Estado  
-11:26:04   -----------------  ----------------------------------  --------------  --------
-11:26:04   uv                 0.11.19                             0.11.19         OK      
-11:26:04   Python (.venv)     3.12.12                             3.12.12         OK      
-11:26:04   Node               v22.23.1                            v22.23.1        OK      
-11:26:04   npm                10.x                                10.9.8          OK      
-11:26:04   Paquetes Python    9 fijos                             9 coinciden     OK      
-11:26:04   Paquetes npm       12 fijos                            6 coinciden     DISTINTA
-11:26:04   pip check          sin conflictos                      sin conflictos  OK      
-11:26:04   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK      
-11:26:04 
-Revisando desviaciones del stack...
-11:26:05 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
-11:26:05 
-11:26:05     El proyecto sigue el stack del evento
-11:26:05 
-RESULTADO: HAY PROBLEMAS. Corre setup sin --check para repararlos y envía setup.log si persisten.
-11:26:05 FIN con código de salida 1
-
-===== setup 2026-11-20 11:28:23 =====
-11:28:23 Sistema detectado: windows x64  |  Python del arranque: 3.12.12
-11:28:23 MODO: check  |  versión del script: 2026-11-16  |  argumentos: --check
-11:28:23 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
-11:28:23 WINDOWS: build 26200  |  administrador: False
-11:28:23 PYTHON: 3.12.12 (C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe)
-11:28:23 USUARIO: Nancy  |  carpeta actual: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-11:28:23 PROYECTO: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026  |  largo de ruta: 68  |  espacios: False  |  no ASCII: False
-11:28:23 DISCO LIBRE: 64.1 GB
-11:28:23 PROXY: ninguno
-11:28:23 Proyecto: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-11:28:23 
-Validando (no se descarga ni instala nada)...
-11:28:24   paquete npm distinto: recharts 2.15.4≠3.10.1
-11:28:24   paquete npm distinto: @types/react falta≠18.3.31
-11:28:24   paquete npm distinto: @types/react-dom falta≠18.3.7
-11:28:24   paquete npm distinto: autoprefixer falta≠10.4.21
-11:28:24   paquete npm distinto: tailwindcss falta≠3.4.19
-11:28:24   paquete npm distinto: typescript falta≠5.7.3
-11:28:24 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\uv\uv.exe pip check --python C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe
-11:28:24 Checked 57 packages in 20ms
-All installed packages are compatible
-11:28:24 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
-11:28:28 
-11:28:28   Pieza              Esperado                            Encontrado      Estado  
-11:28:28   -----------------  ----------------------------------  --------------  --------
-11:28:28   uv                 0.11.19                             0.11.19         OK      
-11:28:28   Python (.venv)     3.12.12                             3.12.12         OK      
-11:28:28   Node               v22.23.1                            v22.23.1        OK      
-11:28:28   npm                10.x                                10.9.8          OK      
-11:28:28   Paquetes Python    9 fijos                             9 coinciden     OK      
-11:28:28   Paquetes npm       12 fijos                            6 coinciden     DISTINTA
-11:28:28   pip check          sin conflictos                      sin conflictos  OK      
-11:28:28   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK      
-11:28:28 
-Revisando desviaciones del stack...
-11:28:29 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
-11:28:30 
-11:28:30     El proyecto sigue el stack del evento
-11:28:30 
-RESULTADO: HAY PROBLEMAS. Corre setup sin --check para repararlos y envía setup.log si persisten.
-11:28:30 FIN con código de salida 1
-
-===== setup 2026-11-20 11:28:43 =====
-11:28:43 Sistema detectado: windows x64  |  Python del arranque: 3.12.12
-11:28:43 MODO: instalación  |  versión del script: 2026-11-16  |  argumentos: (ninguno)
-11:28:43 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
-11:28:43 WINDOWS: build 26200  |  administrador: False
-11:28:43 PYTHON: 3.12.12 (C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe)
-11:28:43 USUARIO: Nancy  |  carpeta actual: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-11:28:43 PROYECTO: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026  |  largo de ruta: 68  |  espacios: False  |  no ASCII: False
-11:28:43 DISCO LIBRE: 64.1 GB
-11:28:43 PROXY: ninguno
-11:28:43 Proyecto: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-11:28:43 
+===== setup 2026-11-26 17:36:16 =====
+17:36:16 Sistema detectado: windows x64  |  Python del arranque: 3.13.1
+17:36:16 MODO: instalación  |  versión del script: 2026-11-16  |  argumentos: (ninguno)
+17:36:16 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
+17:36:16 WINDOWS: build 26200  |  administrador: False
+17:36:16 PYTHON: 3.13.1 (N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe)
+17:36:16 USUARIO: delva  |  carpeta actual: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:36:16 PROYECTO: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026  |  largo de ruta: 52  |  espacios: False  |  no ASCII: False
+17:36:16 DISCO LIBRE: 498.9 GB
+17:36:16 PROXY: ninguno
+17:36:16 Proyecto: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:36:16 
 [1/8] Preparando carpetas
-11:28:43 
+17:36:16 
 [2/8] Instalando uv 0.11.19
-11:28:43     uv 0.11.19 ya instalado
-11:28:43 
+17:36:16     uv 0.11.19 ya instalado
+17:36:16 
 [3/8] Instalando Python 3.12.12 y creando .venv
-11:28:43 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\uv\uv.exe python install 3.12.12 --no-bin --no-registry
-11:28:43 Python 3.12.12 is already installed
-11:28:43     Python 3.12.12 disponible en .tools/python
-11:28:43     .venv ya existe (Python 3.12.12)
-11:28:43 
+17:36:16 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe python install 3.12.12 --no-bin --no-registry
+17:36:16 Python 3.12.12 is already installed
+17:36:16     Python 3.12.12 disponible en .tools/python
+17:36:16     .venv roto o de otra versión (3.13.1): se reconstruye
+17:36:20 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe venv --python 3.12.12 N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv
+17:36:21 Using CPython 3.12.12
+Creating virtual environment at: .venv
+error: Failed to create virtual environment
+  Caused by: A directory already exists at: .venv
+
+hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing directory
+17:36:21 
+ERROR: No se pudo crear .venv
+    Salida:
+      Using CPython 3.12.12
+      Creating virtual environment at: .venv
+      error: Failed to create virtual environment
+        Caused by: A directory already exists at: .venv
+      
+      hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing directory
+17:36:21 QUÉ HACER: Borra la carpeta .venv y vuelve a correr.
+17:36:21 FIN con código de salida 1
+
+===== setup 2026-11-26 17:37:07 =====
+17:37:07 Sistema detectado: windows x64  |  Python del arranque: 3.13.1
+17:37:07 MODO: instalación  |  versión del script: 2026-11-16  |  argumentos: (ninguno)
+17:37:08 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
+17:37:08 WINDOWS: build 26200  |  administrador: False
+17:37:08 PYTHON: 3.13.1 (C:\Users\delva\AppData\Local\Programs\Python\Python313\python.exe)
+17:37:08 USUARIO: delva  |  carpeta actual: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:37:08 PROYECTO: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026  |  largo de ruta: 52  |  espacios: False  |  no ASCII: False
+17:37:08 DISCO LIBRE: 499.0 GB
+17:37:08 PROXY: ninguno
+17:37:08 Proyecto: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:37:08 
+[1/8] Preparando carpetas
+17:37:08 
+[2/8] Instalando uv 0.11.19
+17:37:08     uv 0.11.19 ya instalado
+17:37:08 
+[3/8] Instalando Python 3.12.12 y creando .venv
+17:37:08 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe python install 3.12.12 --no-bin --no-registry
+17:37:08 Python 3.12.12 is already installed
+17:37:08     Python 3.12.12 disponible en .tools/python
+17:37:08 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe venv --python 3.12.12 N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv
+17:37:08 Using CPython 3.12.12
+Creating virtual environment at: .venv
+Activate with: .venv\Scripts\activate
+17:37:08     .venv creado
+17:37:08 
 [4/8] Instalando dependencias de Python (una sola resolución, solo ruedas)
-11:28:43 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\uv\uv.exe pip install --python C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe --only-binary :all: --require-hashes -r C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\requirements.lock
-11:28:43 Checked 57 packages in 38ms
-11:28:43     Dependencias de Python instaladas desde el archivo de bloqueo
-11:28:43 
+17:37:08 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe pip install --python N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe --only-binary :all: --require-hashes -r N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\requirements.lock
+17:37:11 Resolved 57 packages in 71ms
+Installed 57 packages in 2.67s
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + attrs==26.1.0
+ + boto3==1.44.0
+ + botocore==1.44.0
+ + certifi==2026.10.23
+ + cffi==2.1.1
+ + click==8.5.1
+ + colorama==0.4.6
+ + cryptography==50.0.2
+ + docstring-parser==0.18.0
+ + fastapi==0.115.14
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.28.1
+ + httpx-sse==0.4.3
+ + idna==3.20
+ + iniconfig==2.3.1
+ + jmespath==1.1.0
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + mcp==1.27.2
+ + numpy==2.1.3
+ + opentelemetry-api==1.45.2
+ + opentelemetry-instrumentation==0.66b2
+ + opentelemetry-instrumentation-threading==0.66b2
+ + opentelemetry-sdk==1.45.2
+ + opentelemetry-semantic-conventions==0.66b2
+ + packaging==26.3
+ + pandas==2.2.3
+ + pluggy==1.7.0
+ + pycparser==3.12
+ + pydantic==2.11.7
+ + pydantic-core==2.33.2
+ + pydantic-settings==2.16.2
+ + pyjwt==2.15.1
+ + pytest==8.3.5
+ + python-dateutil==2.9.0.post0
+ + python-dotenv==1.2.4
+ + python-multipart==0.0.33
+ + pytz==2026.6
+ + pywin32==312
+ + pyyaml==6.0.3
+ + referencing==0.37.0
+ + rpds-py==2026.9.1
+ + s3transfer==0.19.3
+ + six==1.17.0
+ + sse-starlette==3.0.3
+ + starlette==0.46.2
+ + strands-agents==1.64.0
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+ + urllib3==2.8.0
+ + uvicorn==0.34.3
+ + watchdog==6.0.0
+ + wrapt==2.5.2
+17:37:11     Dependencias de Python instaladas desde el archivo de bloqueo
+17:37:11 
 [5/8] Descargando Node 22.23.1 portátil y verificando SHA-256
-11:28:43     Node v22.23.1 ya instalado
-11:28:43 
+17:37:11     Node v22.23.1 ya instalado
+17:37:11 
 [6/8] Instalando dependencias del frontend (npm ci)
-11:28:43 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\node\npm.cmd ci --ignore-scripts
-11:30:47 
-added 173 packages in 2m
-11:30:48     Dependencias del frontend instaladas con npm ci --ignore-scripts
-11:30:48 
+17:37:11     node_modules ya coincide con package-lock.json
+17:37:11 
 [7/8] Comprobando todo
-11:30:54 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\uv\uv.exe pip check --python C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe
-11:30:54 Checked 57 packages in 23ms
+17:37:12 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe pip check --python N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe
+17:37:12 Checked 57 packages in 7ms
 All installed packages are compatible
-11:30:54 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
-11:31:01 
-11:31:01   Pieza              Esperado                            Encontrado      Estado
-11:31:01   -----------------  ----------------------------------  --------------  ------
-11:31:01   uv                 0.11.19                             0.11.19         OK    
-11:31:01   Python (.venv)     3.12.12                             3.12.12         OK    
-11:31:01   Node               v22.23.1                            v22.23.1        OK    
-11:31:01   npm                10.x                                10.9.8          OK    
-11:31:01   Paquetes Python    9 fijos                             9 coinciden     OK    
-11:31:01   Paquetes npm       12 fijos                            12 coinciden    OK    
-11:31:01   pip check          sin conflictos                      sin conflictos  OK    
-11:31:01   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK    
-11:31:01 
+17:37:12 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
+17:37:20 
+17:37:20   Pieza              Esperado                            Encontrado      Estado
+17:37:20   -----------------  ----------------------------------  --------------  ------
+17:37:20   uv                 0.11.19                             0.11.19         OK    
+17:37:20   Python (.venv)     3.12.12                             3.12.12         OK    
+17:37:20   Node               v22.23.1                            v22.23.1        OK    
+17:37:20   npm                10.x                                10.9.8          OK    
+17:37:20   Paquetes Python    9 fijos                             9 coinciden     OK    
+17:37:20   Paquetes npm       12 fijos                            12 coinciden    OK    
+17:37:20   pip check          sin conflictos                      sin conflictos  OK    
+17:37:20   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK    
+17:37:20 
 [8/8] Resultado
-11:31:01 
+17:37:20 
 TODO OK. Tu proyecto está en:
-  C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
+  N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
 Trabaja dentro de esa carpeta. Cuando termines, corre:  .\.hackathon\setup.cmd --entregar
-11:31:01 FIN con código de salida 0
+17:37:20 FIN con código de salida 0
 
-===== setup 2026-11-20 11:32:20 =====
-11:32:20 Sistema detectado: windows x64  |  Python del arranque: 3.12.12
-11:32:20 MODO: check  |  versión del script: 2026-11-16  |  argumentos: --check
-11:32:20 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
-11:32:20 WINDOWS: build 26200  |  administrador: False
-11:32:20 PYTHON: 3.12.12 (C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe)
-11:32:20 USUARIO: Nancy  |  carpeta actual: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-11:32:20 PROYECTO: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026  |  largo de ruta: 68  |  espacios: False  |  no ASCII: False
-11:32:20 DISCO LIBRE: 64.0 GB
-11:32:20 PROXY: ninguno
-11:32:20 Proyecto: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-11:32:20 
+===== setup 2026-11-26 17:37:41 =====
+17:37:41 Sistema detectado: windows x64  |  Python del arranque: 3.12.12
+17:37:41 MODO: check  |  versión del script: 2026-11-16  |  argumentos: --check
+17:37:41 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
+17:37:41 WINDOWS: build 26200  |  administrador: False
+17:37:41 PYTHON: 3.12.12 (N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe)
+17:37:41 USUARIO: delva  |  carpeta actual: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:37:41 PROYECTO: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026  |  largo de ruta: 52  |  espacios: False  |  no ASCII: False
+17:37:41 DISCO LIBRE: 498.9 GB
+17:37:41 PROXY: ninguno
+17:37:41 Proyecto: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:37:41 
 Validando (no se descarga ni instala nada)...
-11:32:21 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\uv\uv.exe pip check --python C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe
-11:32:21 Checked 57 packages in 3ms
+17:37:42 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe pip check --python N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe
+17:37:43 Checked 57 packages in 6ms
 All installed packages are compatible
-11:32:21 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
-11:32:23 
-11:32:23   Pieza              Esperado                            Encontrado      Estado
-11:32:23   -----------------  ----------------------------------  --------------  ------
-11:32:23   uv                 0.11.19                             0.11.19         OK    
-11:32:23   Python (.venv)     3.12.12                             3.12.12         OK    
-11:32:23   Node               v22.23.1                            v22.23.1        OK    
-11:32:23   npm                10.x                                10.9.8          OK    
-11:32:23   Paquetes Python    9 fijos                             9 coinciden     OK    
-11:32:23   Paquetes npm       12 fijos                            12 coinciden    OK    
-11:32:23   pip check          sin conflictos                      sin conflictos  OK    
-11:32:23   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK    
-11:32:23 
+17:37:43 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
+17:37:46 
+17:37:46   Pieza              Esperado                            Encontrado      Estado
+17:37:46   -----------------  ----------------------------------  --------------  ------
+17:37:46   uv                 0.11.19                             0.11.19         OK    
+17:37:46   Python (.venv)     3.12.12                             3.12.12         OK    
+17:37:46   Node               v22.23.1                            v22.23.1        OK    
+17:37:46   npm                10.x                                10.9.8          OK    
+17:37:46   Paquetes Python    9 fijos                             9 coinciden     OK    
+17:37:46   Paquetes npm       12 fijos                            12 coinciden    OK    
+17:37:46   pip check          sin conflictos                      sin conflictos  OK    
+17:37:46   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK    
+17:37:46 
 Revisando desviaciones del stack...
-11:32:23 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
-11:32:24 
-11:32:24     El proyecto sigue el stack del evento
-11:32:24 
+17:37:47 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
+17:37:49 
+17:37:49     El proyecto sigue el stack del evento
+17:37:49 
 RESULTADO: TODO OK, puedes entregar.
-11:32:24 FIN con código de salida 0
+17:37:49 FIN con código de salida 0
 
-===== setup 2026-11-20 11:51:07 =====
-11:51:07 Sistema detectado: windows x64  |  Python del arranque: 3.12.12
-11:51:07 MODO: check  |  versión del script: 2026-11-16  |  argumentos: --check
-11:51:07 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
-11:51:07 WINDOWS: build 26200  |  administrador: False
-11:51:07 PYTHON: 3.12.12 (C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe)
-11:51:07 USUARIO: Nancy  |  carpeta actual: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-11:51:07 PROYECTO: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026  |  largo de ruta: 68  |  espacios: False  |  no ASCII: False
-11:51:07 DISCO LIBRE: 58.8 GB
-11:51:07 PROXY: ninguno
-11:51:07 Proyecto: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-11:51:07 
+===== setup 2026-11-26 17:39:38 =====
+17:39:38 Sistema detectado: windows x64  |  Python del arranque: 3.13.1
+17:39:38 MODO: check  |  versión del script: 2026-11-16  |  argumentos: --check
+17:39:38 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
+17:39:38 WINDOWS: build 26200  |  administrador: False
+17:39:38 PYTHON: 3.13.1 (N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe)
+17:39:38 USUARIO: delva  |  carpeta actual: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:39:38 PROYECTO: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026  |  largo de ruta: 52  |  espacios: False  |  no ASCII: False
+17:39:38 DISCO LIBRE: 498.9 GB
+17:39:38 PROXY: ninguno
+17:39:38 Proyecto: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:39:38 
 Validando (no se descarga ni instala nada)...
-11:51:11 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\uv\uv.exe pip check --python C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe
-11:51:11 Checked 57 packages in 24ms
-All installed packages are compatible
-11:51:11 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
-11:51:15 
-11:51:15   Pieza              Esperado                            Encontrado      Estado
-11:51:15   -----------------  ----------------------------------  --------------  ------
-11:51:15   uv                 0.11.19                             0.11.19         OK    
-11:51:15   Python (.venv)     3.12.12                             3.12.12         OK    
-11:51:15   Node               v22.23.1                            v22.23.1        OK    
-11:51:15   npm                10.x                                10.9.8          OK    
-11:51:15   Paquetes Python    9 fijos                             9 coinciden     OK    
-11:51:15   Paquetes npm       12 fijos                            12 coinciden    OK    
-11:51:15   pip check          sin conflictos                      sin conflictos  OK    
-11:51:15   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK    
-11:51:15 
+17:39:39 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe pip check --python N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe
+17:39:40 Checked 58 packages in 264ms
+Found 8 incompatibilities
+The package `pywin32` was built for a different platform
+The package `pyyaml` was built for a different platform
+The package `numpy` was built for a different platform
+The package `wrapt` was built for a different platform
+The package `pandas` was built for a different platform
+The package `rpds-py` was built for a different platform
+The package `pydantic-core` was built for a different platform
+The package `cffi` was built for a different platform
+17:39:40 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
+17:39:40 Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\pandas\__init__.py", line 32, in <module>
+    raise ImportError(
+        "Unable to import required dependencies:\n" + "\n".join(_missing_dependencies)
+    )
+ImportError: Unable to import required dependencies:
+numpy: Error importing numpy: you should not try to import numpy from
+        its source directory; please exit the numpy source tree, and relaunch
+        your python interpreter from there.
+17:39:40   Pieza              Esperado                            Encontrado      Estado  
+17:39:40   -----------------  ----------------------------------  --------------  --------
+17:39:40   uv                 0.11.19                             0.11.19         OK      
+17:39:40   Python (.venv)     3.12.12                             3.13.1          DISTINTA
+17:39:40   Node               v22.23.1                            v22.23.1        OK      
+17:39:40   npm                10.x                                10.9.8          OK      
+17:39:40   Paquetes Python    9 fijos                             9 coinciden     OK      
+17:39:40   Paquetes npm       12 fijos                            12 coinciden    OK      
+17:39:40   pip check          sin conflictos                      con conflictos  DISTINTA
+17:39:40   Importar paquetes  pandas, fastapi, pydantic, strands  fallan          FALTA   
+17:39:40 
 Revisando desviaciones del stack...
-11:51:15 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
-11:51:16 
-11:51:16     El proyecto sigue el stack del evento
-11:51:16 
+17:39:40 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
+17:39:41 Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\backend\main.py", line 2, in <module>
+    from fastapi import FastAPI, HTTPException
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\__init__.py", line 7, in <module>
+    from .applications import FastAPI as FastAPI
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\applications.py", line 16, in <module>
+    from fastapi import routing
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\routing.py", line 24, in <module>
+    from fastapi import params
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\params.py", line 5, in <module>
+    from fastapi.openapi.models import Example
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\openapi\models.py", line 4, in <module>
+    from fastapi._compat import (
+    ...<6 lines>...
+    )
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\_compat.py", line 22, in <module>
+    from fastapi.exceptions import RequestErrorModel
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\exceptions.py", line 3, in <module>
+    from pydantic import BaseModel, create_model
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\pydantic\__init__.py", line 5, in <module>
+    from ._migration import getattr_migration
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\pydantic\_migration.py", line 4, in <module>
+    from .version import version_short
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\pydantic\version.py", line 5, in <module>
+    from pydantic_core import __version__ as __pydantic_core_version__
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\pydantic_core\__init__.py", line 6, in <module>
+    from ._pydantic_core import (
+    ...<22 lines>...
+    )
+ModuleNotFoundError: No module named 'pydantic_core._pydantic_core'
+17:39:41     AVISO: tu proyecto se sale del stack del evento en estas partes:
+17:39:41       * Contrato de despliegue
+17:39:41           - backend/main.py no expone la variable app (FastAPI)
+17:39:41   desviacion [Contrato de despliegue] backend/main.py no expone la variable app (FastAPI)
+17:39:41     Si fue a propósito: AWS no hospedará tu aplicación. Puedes publicarla por tu cuenta y bajo tu riesgo, o subir solo el código.
+17:39:41     Si NO fue a propósito: quita lo que sobra de tu código (y de package.json si es del frontend), borra la carpeta .venv
+17:39:41     y corre  .\.hackathon\setup.cmd  para dejar el entorno igual al stack. Después vuelve a correr --check.
+17:39:41 
+RESULTADO: HAY PROBLEMAS. Corre setup sin --check para repararlos y envía setup.log si persisten.
+17:39:41 FIN con código de salida 1
+
+===== setup 2026-11-26 17:40:01 =====
+17:40:01 Sistema detectado: windows x64  |  Python del arranque: 3.13.1
+17:40:01 MODO: instalación  |  versión del script: 2026-11-16  |  argumentos: (ninguno)
+17:40:01 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
+17:40:01 WINDOWS: build 26200  |  administrador: False
+17:40:01 PYTHON: 3.13.1 (C:\Users\delva\AppData\Local\Programs\Python\Python313\python.exe)
+17:40:01 USUARIO: delva  |  carpeta actual: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:40:01 PROYECTO: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026  |  largo de ruta: 52  |  espacios: False  |  no ASCII: False
+17:40:01 DISCO LIBRE: 498.9 GB
+17:40:01 PROXY: ninguno
+17:40:01 Proyecto: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:40:01 
+[1/8] Preparando carpetas
+17:40:01 
+[2/8] Instalando uv 0.11.19
+17:40:01     uv 0.11.19 ya instalado
+17:40:01 
+[3/8] Instalando Python 3.12.12 y creando .venv
+17:40:01 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe python install 3.12.12 --no-bin --no-registry
+17:40:01 Python 3.12.12 is already installed
+17:40:01     Python 3.12.12 disponible en .tools/python
+17:40:01 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe venv --python 3.12.12 N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv
+17:40:01 Using CPython 3.12.12
+Creating virtual environment at: .venv
+Activate with: .venv\Scripts\activate
+17:40:01     .venv creado
+17:40:01 
+[4/8] Instalando dependencias de Python (una sola resolución, solo ruedas)
+17:40:01 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe pip install --python N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe --only-binary :all: --require-hashes -r N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\requirements.lock
+17:40:05 Resolved 57 packages in 547ms
+Installed 57 packages in 3.05s
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + attrs==26.1.0
+ + boto3==1.44.0
+ + botocore==1.44.0
+ + certifi==2026.10.23
+ + cffi==2.1.1
+ + click==8.5.1
+ + colorama==0.4.6
+ + cryptography==50.0.2
+ + docstring-parser==0.18.0
+ + fastapi==0.115.14
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.28.1
+ + httpx-sse==0.4.3
+ + idna==3.20
+ + iniconfig==2.3.1
+ + jmespath==1.1.0
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + mcp==1.27.2
+ + numpy==2.1.3
+ + opentelemetry-api==1.45.2
+ + opentelemetry-instrumentation==0.66b2
+ + opentelemetry-instrumentation-threading==0.66b2
+ + opentelemetry-sdk==1.45.2
+ + opentelemetry-semantic-conventions==0.66b2
+ + packaging==26.3
+ + pandas==2.2.3
+ + pluggy==1.7.0
+ + pycparser==3.12
+ + pydantic==2.11.7
+ + pydantic-core==2.33.2
+ + pydantic-settings==2.16.2
+ + pyjwt==2.15.1
+ + pytest==8.3.5
+ + python-dateutil==2.9.0.post0
+ + python-dotenv==1.2.4
+ + python-multipart==0.0.33
+ + pytz==2026.6
+ + pywin32==312
+ + pyyaml==6.0.3
+ + referencing==0.37.0
+ + rpds-py==2026.9.1
+ + s3transfer==0.19.3
+ + six==1.17.0
+ + sse-starlette==3.0.3
+ + starlette==0.46.2
+ + strands-agents==1.64.0
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+ + urllib3==2.8.0
+ + uvicorn==0.34.3
+ + watchdog==6.0.0
+ + wrapt==2.5.2
+17:40:05     Dependencias de Python instaladas desde el archivo de bloqueo
+17:40:05 
+[5/8] Descargando Node 22.23.1 portátil y verificando SHA-256
+17:40:05     Node v22.23.1 ya instalado
+17:40:05 
+[6/8] Instalando dependencias del frontend (npm ci)
+17:40:05     node_modules ya coincide con package-lock.json
+17:40:05 
+[7/8] Comprobando todo
+17:40:07 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe pip check --python N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe
+17:40:07 Checked 57 packages in 10ms
+All installed packages are compatible
+17:40:07 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
+17:40:16 
+17:40:16   Pieza              Esperado                            Encontrado      Estado
+17:40:16   -----------------  ----------------------------------  --------------  ------
+17:40:16   uv                 0.11.19                             0.11.19         OK    
+17:40:16   Python (.venv)     3.12.12                             3.12.12         OK    
+17:40:16   Node               v22.23.1                            v22.23.1        OK    
+17:40:16   npm                10.x                                10.9.8          OK    
+17:40:16   Paquetes Python    9 fijos                             9 coinciden     OK    
+17:40:16   Paquetes npm       12 fijos                            12 coinciden    OK    
+17:40:16   pip check          sin conflictos                      sin conflictos  OK    
+17:40:16   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK    
+17:40:16 
+[8/8] Resultado
+17:40:16 
+TODO OK. Tu proyecto está en:
+  N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+Trabaja dentro de esa carpeta. Cuando termines, corre:  .\.hackathon\setup.cmd --entregar
+17:40:16 FIN con código de salida 0
+
+===== setup 2026-11-26 17:40:25 =====
+17:40:25 Sistema detectado: windows x64  |  Python del arranque: 3.12.12
+17:40:25 MODO: check  |  versión del script: 2026-11-16  |  argumentos: --check
+17:40:25 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
+17:40:25 WINDOWS: build 26200  |  administrador: False
+17:40:25 PYTHON: 3.12.12 (N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe)
+17:40:25 USUARIO: delva  |  carpeta actual: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:40:25 PROYECTO: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026  |  largo de ruta: 52  |  espacios: False  |  no ASCII: False
+17:40:25 DISCO LIBRE: 498.9 GB
+17:40:25 PROXY: ninguno
+17:40:25 Proyecto: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:40:25 
+Validando (no se descarga ni instala nada)...
+17:40:26 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe pip check --python N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe
+17:40:26 Checked 57 packages in 5ms
+All installed packages are compatible
+17:40:26 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
+17:40:30 
+17:40:30   Pieza              Esperado                            Encontrado      Estado
+17:40:30   -----------------  ----------------------------------  --------------  ------
+17:40:30   uv                 0.11.19                             0.11.19         OK    
+17:40:30   Python (.venv)     3.12.12                             3.12.12         OK    
+17:40:30   Node               v22.23.1                            v22.23.1        OK    
+17:40:30   npm                10.x                                10.9.8          OK    
+17:40:30   Paquetes Python    9 fijos                             9 coinciden     OK    
+17:40:30   Paquetes npm       12 fijos                            12 coinciden    OK    
+17:40:30   pip check          sin conflictos                      sin conflictos  OK    
+17:40:30   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK    
+17:40:30 
+Revisando desviaciones del stack...
+17:40:30 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
+17:40:33 
+17:40:33     El proyecto sigue el stack del evento
+17:40:33 
 RESULTADO: TODO OK, puedes entregar.
-11:51:16 FIN con código de salida 0
+17:40:33 FIN con código de salida 0
 
-===== setup 2026-11-20 12:30:04 =====
-12:30:04 Sistema detectado: windows x64  |  Python del arranque: 3.12.12
-12:30:04 MODO: entregar  |  versión del script: 2026-11-16  |  argumentos: --entregar
-12:30:05 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
-12:30:05 WINDOWS: build 26200  |  administrador: False
-12:30:05 PYTHON: 3.12.12 (C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe)
-12:30:05 USUARIO: Nancy  |  carpeta actual: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-12:30:05 PROYECTO: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026  |  largo de ruta: 68  |  espacios: False  |  no ASCII: False
-12:30:05 DISCO LIBRE: 58.4 GB
-12:30:05 PROXY: ninguno
-12:30:05 Proyecto: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-12:30:05 
-Preparando la entrega...
-12:30:05 
-[1/7] Validando el entorno
-12:30:10 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\uv\uv.exe pip check --python C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe
-12:30:10 Checked 57 packages in 28ms
+===== setup 2026-11-26 17:42:05 =====
+17:42:05 Sistema detectado: windows x64  |  Python del arranque: 3.12.12
+17:42:05 MODO: check  |  versión del script: 2026-11-16  |  argumentos: --check
+17:42:05 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
+17:42:06 WINDOWS: build 26200  |  administrador: False
+17:42:06 PYTHON: 3.12.12 (N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe)
+17:42:06 USUARIO: delva  |  carpeta actual: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:42:06 PROYECTO: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026  |  largo de ruta: 52  |  espacios: False  |  no ASCII: False
+17:42:06 DISCO LIBRE: 498.9 GB
+17:42:06 PROXY: ninguno
+17:42:06 Proyecto: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+17:42:06 
+Validando (no se descarga ni instala nada)...
+17:42:07 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe pip check --python N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe
+17:42:07 Checked 57 packages in 6ms
 All installed packages are compatible
-12:30:10 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
-12:30:15 
-12:30:15   Pieza              Esperado                            Encontrado      Estado
-12:30:15   -----------------  ----------------------------------  --------------  ------
-12:30:15   uv                 0.11.19                             0.11.19         OK    
-12:30:15   Python (.venv)     3.12.12                             3.12.12         OK    
-12:30:15   Node               v22.23.1                            v22.23.1        OK    
-12:30:15   npm                10.x                                10.9.8          OK    
-12:30:15   Paquetes Python    9 fijos                             9 coinciden     OK    
-12:30:15   Paquetes npm       12 fijos                            12 coinciden    OK    
-12:30:15   pip check          sin conflictos                      sin conflictos  OK    
-12:30:15   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK    
-12:30:15 
-[2/7] Revisando el README y el stack
-12:30:15     AVISO: README.md es muy corto (120 caracteres); los jueces lo leen primero
-12:30:15     AVISO: README.md no tiene ninguna imagen; los jueces piden un visual bien formateado
-12:30:16 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
-12:30:18 
-12:30:18     El proyecto sigue el stack del evento
-12:30:18     Rutas del dashboard OK (ninguna empieza con '/')
-12:30:18 
-[3/7] Compilando el dashboard (vite build)
-12:30:18 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\node\node.exe C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\dashboard\node_modules\vite\bin\vite.js build
-12:30:29 [36mvite v5.4.21 [32mbuilding for production...[36m[39m
-transforming...
-[32mâœ“[39m 421 modules transformed.
-rendering chunks...
-computing gzip size...
-[2mdist/[22m[32mindex.html                 [39m[1m[2m  0.38 kB[22m[1m[22m[2m â”‚ gzip:   0.28 kB[22m
-[2mdist/[22m[35massets/index-C8VLwFke.css  [39m[1m[2m  9.00 kB[22m[1m[22m[2m â”‚ gzip:   2.41 kB[22m
-[2mdist/[22m[36massets/index-hVy1sMeN.js   [39m[1m[33m527.38 kB[39m[22m[2m â”‚ gzip: 159.99 kB[22m
-[33m
-(!) Some chunks are larger than 500 kB after minification. Consider:
-- Using dynamic import() to code-split the application
-- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
-- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32mâœ“ built in 9.48s[39m
-12:30:29     Dashboard compilado en dashboard/dist
-12:30:29 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\node\node.exe C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\dashboard\node_modules\typescript\bin\tsc --noEmit -p C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\dashboard
-12:30:32 
-12:30:32 
-[4/7] Comprobando el backend (sintaxis e importación)
-12:30:32 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -m compileall -q backend
-12:30:33 
-12:30:33 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import backend.main
-12:30:35 
-12:30:35     Backend OK (backend.main se importa sin errores)
-12:30:35 
-[5/7] Buscando llaves y credenciales en tus archivos
-12:30:37     Sin credenciales a la vista
-12:30:37 
-[6/7] Empaquetando
-12:32:20 
-[7/7] Verificando el .zip
-12:32:27     152 archivos, 171.5 MB
-12:32:27 
-LISTO. Sube este archivo:
-  C:\Users\Nancy\Downloads\plantilla-hackathon\entrega-hackathon-NFL-unam-2026-20261120-1230.zip
-12:32:27 FIN con código de salida 0
+17:42:07 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
+17:42:11 
+17:42:11   Pieza              Esperado                            Encontrado      Estado
+17:42:11   -----------------  ----------------------------------  --------------  ------
+17:42:11   uv                 0.11.19                             0.11.19         OK    
+17:42:11   Python (.venv)     3.12.12                             3.12.12         OK    
+17:42:11   Node               v22.23.1                            v22.23.1        OK    
+17:42:11   npm                10.x                                10.9.8          OK    
+17:42:11   Paquetes Python    9 fijos                             9 coinciden     OK    
+17:42:11   Paquetes npm       12 fijos                            12 coinciden    OK    
+17:42:11   pip check          sin conflictos                      sin conflictos  OK    
+17:42:11   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK    
+17:42:11 
+Revisando desviaciones del stack...
+17:42:11 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
+17:42:13 
+17:42:13     El proyecto sigue el stack del evento
+17:42:13 
+RESULTADO: TODO OK, puedes entregar.
+17:42:13 FIN con código de salida 0
 
-===== setup 2026-11-20 12:33:30 =====
-12:33:30 Sistema detectado: windows x64  |  Python del arranque: 3.12.12
-12:33:30 MODO: entregar  |  versión del script: 2026-11-16  |  argumentos: --entregar
-12:33:30 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
-12:33:30 WINDOWS: build 26200  |  administrador: False
-12:33:30 PYTHON: 3.12.12 (C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe)
-12:33:30 USUARIO: Nancy  |  carpeta actual: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-12:33:30 PROYECTO: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026  |  largo de ruta: 68  |  espacios: False  |  no ASCII: False
-12:33:30 DISCO LIBRE: 58.2 GB
-12:33:30 PROXY: ninguno
-12:33:30 Proyecto: C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026
-12:33:30 
-Preparando la entrega...
-12:33:30 
-[1/7] Validando el entorno
-12:33:32 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\uv\uv.exe pip check --python C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe
-12:33:32 Checked 57 packages in 33ms
+===== setup 2026-12-01 13:20:43 =====
+13:20:43 Sistema detectado: windows x64  |  Python del arranque: 3.15.2
+13:20:43 MODO: check  |  versión del script: 2026-11-16  |  argumentos: --check
+13:20:43 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
+13:20:43 WINDOWS: build 26200  |  administrador: False
+13:20:43 PYTHON: 3.15.2 (N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe)
+13:20:43 USUARIO: delva  |  carpeta actual: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+13:20:43 PROYECTO: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026  |  largo de ruta: 52  |  espacios: False  |  no ASCII: False
+13:20:43 DISCO LIBRE: 498.9 GB
+13:20:43 PROXY: ninguno
+13:20:43 Proyecto: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+13:20:43 
+Validando (no se descarga ni instala nada)...
+13:20:50 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe pip check --python N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe
+13:20:52 Checked 58 packages in 429ms
+Found 8 incompatibilities
+The package `pywin32` was built for a different platform
+The package `pyyaml` was built for a different platform
+The package `numpy` was built for a different platform
+The package `wrapt` was built for a different platform
+The package `pandas` was built for a different platform
+The package `rpds-py` was built for a different platform
+The package `pydantic-core` was built for a different platform
+The package `cffi` was built for a different platform
+13:20:52 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
+13:20:53 Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\pandas\__init__.py", line 32, in <module>
+    raise ImportError(
+        "Unable to import required dependencies:\n" + "\n".join(_missing_dependencies)
+    )
+ImportError: Unable to import required dependencies:
+numpy: Error importing numpy: you should not try to import numpy from
+        its source directory; please exit the numpy source tree, and relaunch
+        your python interpreter from there.
+13:20:53   Pieza              Esperado                            Encontrado      Estado  
+13:20:53   -----------------  ----------------------------------  --------------  --------
+13:20:53   uv                 0.11.19                             0.11.19         OK      
+13:20:53   Python (.venv)     3.12.12                             3.15.2          DISTINTA
+13:20:53   Node               v22.23.1                            v22.23.1        OK      
+13:20:53   npm                10.x                                10.9.8          OK      
+13:20:53   Paquetes Python    9 fijos                             9 coinciden     OK      
+13:20:53   Paquetes npm       12 fijos                            12 coinciden    OK      
+13:20:53   pip check          sin conflictos                      con conflictos  DISTINTA
+13:20:53   Importar paquetes  pandas, fastapi, pydantic, strands  fallan          FALTA   
+13:20:53 
+Revisando desviaciones del stack...
+13:20:53 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
+13:20:54 Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\backend\main.py", line 3, in <module>
+    from fastapi import FastAPI, HTTPException
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\__init__.py", line 7, in <module>
+    from .applications import FastAPI as FastAPI
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\applications.py", line 16, in <module>
+    from fastapi import routing
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\routing.py", line 24, in <module>
+    from fastapi import params
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\params.py", line 5, in <module>
+    from fastapi.openapi.models import Example
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\openapi\models.py", line 4, in <module>
+    from fastapi._compat import (
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\_compat.py", line 22, in <module>
+    from fastapi.exceptions import RequestErrorModel
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\fastapi\exceptions.py", line 3, in <module>
+    from pydantic import BaseModel, create_model
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\pydantic\__init__.py", line 5, in <module>
+    from ._migration import getattr_migration
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\pydantic\_migration.py", line 4, in <module>
+    from .version import version_short
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\pydantic\version.py", line 5, in <module>
+    from pydantic_core import __version__ as __pydantic_core_version__
+  File "N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Lib\site-packages\pydantic_core\__init__.py", line 6, in <module>
+    from ._pydantic_core import (
+ModuleNotFoundError: No module named 'pydantic_core._pydantic_core'
+13:20:54     El proyecto sigue el stack del evento
+13:20:54 
+RESULTADO: HAY PROBLEMAS. Corre setup sin --check para repararlos y envía setup.log si persisten.
+13:20:54 FIN con código de salida 1
+
+===== setup 2026-12-01 13:21:04 =====
+13:21:04 Sistema detectado: windows x64  |  Python del arranque: 3.15.2
+13:21:04 MODO: instalación  |  versión del script: 2026-11-16  |  argumentos: (ninguno)
+13:21:04 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
+13:21:04 WINDOWS: build 26200  |  administrador: False
+13:21:04 PYTHON: 3.15.2 (N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe)
+13:21:04 USUARIO: delva  |  carpeta actual: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+13:21:04 PROYECTO: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026  |  largo de ruta: 52  |  espacios: False  |  no ASCII: False
+13:21:04 DISCO LIBRE: 498.9 GB
+13:21:04 PROXY: ninguno
+13:21:04 Proyecto: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+13:21:04 
+[1/8] Preparando carpetas
+13:21:04 
+[2/8] Instalando uv 0.11.19
+13:21:04     uv 0.11.19 ya instalado
+13:21:04 
+[3/8] Instalando Python 3.12.12 y creando .venv
+13:21:04 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe python install 3.12.12 --no-bin --no-registry
+13:21:04 Python 3.12.12 is already installed
+13:21:04     Python 3.12.12 disponible en .tools/python
+13:21:05     .venv roto o de otra versión (3.15.2): se reconstruye
+13:21:11 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe venv --python 3.12.12 N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv
+13:21:12 Using CPython 3.12.12
+Creating virtual environment at: .venv
+error: Failed to create virtual environment
+  Caused by: A directory already exists at: .venv
+
+hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing directory
+13:21:12 
+ERROR: No se pudo crear .venv
+    Salida:
+      Using CPython 3.12.12
+      Creating virtual environment at: .venv
+      error: Failed to create virtual environment
+        Caused by: A directory already exists at: .venv
+      
+      hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing directory
+13:21:12 QUÉ HACER: Borra la carpeta .venv y vuelve a correr.
+13:21:12 FIN con código de salida 1
+
+===== setup 2026-12-01 13:21:42 =====
+13:21:42 Sistema detectado: windows x64  |  Python del arranque: 3.15.2
+13:21:42 MODO: instalación  |  versión del script: 2026-11-16  |  argumentos: (ninguno)
+13:21:42 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
+13:21:42 WINDOWS: build 26200  |  administrador: False
+13:21:42 PYTHON: 3.15.2 (C:\Python315\python.exe)
+13:21:42 USUARIO: delva  |  carpeta actual: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+13:21:42 PROYECTO: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026  |  largo de ruta: 52  |  espacios: False  |  no ASCII: False
+13:21:42 DISCO LIBRE: 498.9 GB
+13:21:42 PROXY: ninguno
+13:21:42 Proyecto: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+13:21:42 
+[1/8] Preparando carpetas
+13:21:42 
+[2/8] Instalando uv 0.11.19
+13:21:42     uv 0.11.19 ya instalado
+13:21:42 
+[3/8] Instalando Python 3.12.12 y creando .venv
+13:21:42 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe python install 3.12.12 --no-bin --no-registry
+13:21:42 Python 3.12.12 is already installed
+13:21:42     Python 3.12.12 disponible en .tools/python
+13:21:42 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe venv --python 3.12.12 N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv
+13:21:42 Using CPython 3.12.12
+Creating virtual environment at: .venv
+Activate with: .venv\Scripts\activate
+13:21:42     .venv creado
+13:21:42 
+[4/8] Instalando dependencias de Python (una sola resolución, solo ruedas)
+13:21:42 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe pip install --python N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe --only-binary :all: --require-hashes -r N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\requirements.lock
+13:21:49 Resolved 57 packages in 1.36s
+Installed 57 packages in 4.54s
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + attrs==26.1.0
+ + boto3==1.44.0
+ + botocore==1.44.0
+ + certifi==2026.10.23
+ + cffi==2.1.1
+ + click==8.5.1
+ + colorama==0.4.6
+ + cryptography==50.0.2
+ + docstring-parser==0.18.0
+ + fastapi==0.115.14
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.28.1
+ + httpx-sse==0.4.3
+ + idna==3.20
+ + iniconfig==2.3.1
+ + jmespath==1.1.0
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + mcp==1.27.2
+ + numpy==2.1.3
+ + opentelemetry-api==1.45.2
+ + opentelemetry-instrumentation==0.66b2
+ + opentelemetry-instrumentation-threading==0.66b2
+ + opentelemetry-sdk==1.45.2
+ + opentelemetry-semantic-conventions==0.66b2
+ + packaging==26.3
+ + pandas==2.2.3
+ + pluggy==1.7.0
+ + pycparser==3.12
+ + pydantic==2.11.7
+ + pydantic-core==2.33.2
+ + pydantic-settings==2.16.2
+ + pyjwt==2.15.1
+ + pytest==8.3.5
+ + python-dateutil==2.9.0.post0
+ + python-dotenv==1.2.4
+ + python-multipart==0.0.33
+ + pytz==2026.6
+ + pywin32==312
+ + pyyaml==6.0.3
+ + referencing==0.37.0
+ + rpds-py==2026.9.1
+ + s3transfer==0.19.3
+ + six==1.17.0
+ + sse-starlette==3.0.3
+ + starlette==0.46.2
+ + strands-agents==1.64.0
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+ + urllib3==2.8.0
+ + uvicorn==0.34.3
+ + watchdog==6.0.0
+ + wrapt==2.5.2
+13:21:49     Dependencias de Python instaladas desde el archivo de bloqueo
+13:21:49 
+[5/8] Descargando Node 22.23.1 portátil y verificando SHA-256
+13:21:50     Node v22.23.1 ya instalado
+13:21:50 
+[6/8] Instalando dependencias del frontend (npm ci)
+13:21:50     node_modules ya coincide con package-lock.json
+13:21:50 
+[7/8] Comprobando todo
+13:21:51 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe pip check --python N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe
+13:21:51 Checked 57 packages in 9ms
 All installed packages are compatible
-12:33:32 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
-12:33:39 
-12:33:39   Pieza              Esperado                            Encontrado      Estado
-12:33:39   -----------------  ----------------------------------  --------------  ------
-12:33:39   uv                 0.11.19                             0.11.19         OK    
-12:33:39   Python (.venv)     3.12.12                             3.12.12         OK    
-12:33:39   Node               v22.23.1                            v22.23.1        OK    
-12:33:39   npm                10.x                                10.9.8          OK    
-12:33:39   Paquetes Python    9 fijos                             9 coinciden     OK    
-12:33:39   Paquetes npm       12 fijos                            12 coinciden    OK    
-12:33:39   pip check          sin conflictos                      sin conflictos  OK    
-12:33:39   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK    
-12:33:39 
-[2/7] Revisando el README y el stack
-12:33:39     AVISO: README.md no tiene ninguna imagen; los jueces piden un visual bien formateado
-12:33:39 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
-12:33:41 
-12:33:41     El proyecto sigue el stack del evento
-12:33:41     Rutas del dashboard OK (ninguna empieza con '/')
-12:33:41 
-[3/7] Compilando el dashboard (vite build)
-12:33:41 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\node\node.exe C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\dashboard\node_modules\vite\bin\vite.js build
-12:33:50 [36mvite v5.4.21 [32mbuilding for production...[36m[39m
-transforming...
-[32mâœ“[39m 421 modules transformed.
-rendering chunks...
-computing gzip size...
-[2mdist/[22m[32mindex.html                 [39m[1m[2m  0.38 kB[22m[1m[22m[2m â”‚ gzip:   0.28 kB[22m
-[2mdist/[22m[35massets/index-C8VLwFke.css  [39m[1m[2m  9.00 kB[22m[1m[22m[2m â”‚ gzip:   2.41 kB[22m
-[2mdist/[22m[36massets/index-hVy1sMeN.js   [39m[1m[33m527.38 kB[39m[22m[2m â”‚ gzip: 159.99 kB[22m
-[33m
-(!) Some chunks are larger than 500 kB after minification. Consider:
-- Using dynamic import() to code-split the application
-- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
-- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32mâœ“ built in 7.78s[39m
-12:33:50     Dashboard compilado en dashboard/dist
-12:33:50 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.hackathon\.tools\node\node.exe C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\dashboard\node_modules\typescript\bin\tsc --noEmit -p C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\dashboard
-12:33:53 
-12:33:53 
-[4/7] Comprobando el backend (sintaxis e importación)
-12:33:53 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -m compileall -q backend
-12:33:53 
-12:33:53 $ C:\Users\Nancy\Downloads\plantilla-hackathon\hackathon-NFL-unam-2026\.venv\Scripts\python.exe -c import backend.main
-12:33:56 
-12:33:56     Backend OK (backend.main se importa sin errores)
-12:33:56 
-[5/7] Buscando llaves y credenciales en tus archivos
-12:33:56     Sin credenciales a la vista
-12:33:56 
-[6/7] Empaquetando
-12:35:10 
-[7/7] Verificando el .zip
-12:35:17     152 archivos, 171.5 MB
-12:35:17 
-LISTO. Sube este archivo:
-  C:\Users\Nancy\Downloads\plantilla-hackathon\entrega-hackathon-NFL-unam-2026-20261120-1233.zip
-12:35:17 FIN con código de salida 0
+13:21:51 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
+13:22:23 
+13:22:23   Pieza              Esperado                            Encontrado      Estado
+13:22:23   -----------------  ----------------------------------  --------------  ------
+13:22:23   uv                 0.11.19                             0.11.19         OK    
+13:22:23   Python (.venv)     3.12.12                             3.12.12         OK    
+13:22:23   Node               v22.23.1                            v22.23.1        OK    
+13:22:23   npm                10.x                                10.9.8          OK    
+13:22:23   Paquetes Python    9 fijos                             9 coinciden     OK    
+13:22:23   Paquetes npm       12 fijos                            12 coinciden    OK    
+13:22:23   pip check          sin conflictos                      sin conflictos  OK    
+13:22:23   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK    
+13:22:23 
+[8/8] Resultado
+13:22:23 
+TODO OK. Tu proyecto está en:
+  N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+Trabaja dentro de esa carpeta. Cuando termines, corre:  .\.hackathon\setup.cmd --entregar
+13:22:23 FIN con código de salida 0
+
+===== setup 2026-12-01 13:22:31 =====
+13:22:31 Sistema detectado: windows x64  |  Python del arranque: 3.12.12
+13:22:31 MODO: check  |  versión del script: 2026-11-16  |  argumentos: --check
+13:22:31 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
+13:22:31 WINDOWS: build 26200  |  administrador: False
+13:22:31 PYTHON: 3.12.12 (N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe)
+13:22:31 USUARIO: delva  |  carpeta actual: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+13:22:31 PROYECTO: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026  |  largo de ruta: 52  |  espacios: False  |  no ASCII: False
+13:22:31 DISCO LIBRE: 498.9 GB
+13:22:31 PROXY: ninguno
+13:22:31 Proyecto: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+13:22:31 
+Validando (no se descarga ni instala nada)...
+13:22:32 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe pip check --python N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe
+13:22:32 Checked 57 packages in 7ms
+All installed packages are compatible
+13:22:32 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
+13:22:36 
+13:22:36   Pieza              Esperado                            Encontrado      Estado
+13:22:36   -----------------  ----------------------------------  --------------  ------
+13:22:36   uv                 0.11.19                             0.11.19         OK    
+13:22:36   Python (.venv)     3.12.12                             3.12.12         OK    
+13:22:36   Node               v22.23.1                            v22.23.1        OK    
+13:22:36   npm                10.x                                10.9.8          OK    
+13:22:36   Paquetes Python    9 fijos                             9 coinciden     OK    
+13:22:36   Paquetes npm       12 fijos                            12 coinciden    OK    
+13:22:36   pip check          sin conflictos                      sin conflictos  OK    
+13:22:36   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK    
+13:22:36 
+Revisando desviaciones del stack...
+13:22:36 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
+13:22:38 
+13:22:38     El proyecto sigue el stack del evento
+13:22:38 
+RESULTADO: TODO OK, puedes entregar.
+13:22:38 FIN con código de salida 0
+
+===== setup 2026-12-01 14:01:07 =====
+14:01:07 Sistema detectado: windows x64  |  Python del arranque: 3.12.12
+14:01:07 MODO: check  |  versión del script: 2026-11-16  |  argumentos: --check
+14:01:07 SISTEMA: Windows-11-10.0.26200-SP0  |  detectado: windows x64  |  versión: 10.0.26200
+14:01:07 WINDOWS: build 26200  |  administrador: False
+14:01:07 PYTHON: 3.12.12 (N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe)
+14:01:07 USUARIO: delva  |  carpeta actual: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+14:01:07 PROYECTO: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026  |  largo de ruta: 52  |  espacios: False  |  no ASCII: False
+14:01:07 DISCO LIBRE: 498.9 GB
+14:01:07 PROXY: ninguno
+14:01:07 Proyecto: N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026
+14:01:07 
+Validando (no se descarga ni instala nada)...
+14:01:08 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.hackathon\.tools\uv\uv.exe pip check --python N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe
+14:01:08 Checked 57 packages in 7ms
+All installed packages are compatible
+14:01:08 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import pandas, numpy, fastapi, uvicorn, pydantic, strands, boto3, httpx
+14:01:12 
+14:01:12   Pieza              Esperado                            Encontrado      Estado
+14:01:12   -----------------  ----------------------------------  --------------  ------
+14:01:12   uv                 0.11.19                             0.11.19         OK    
+14:01:12   Python (.venv)     3.12.12                             3.12.12         OK    
+14:01:12   Node               v22.23.1                            v22.23.1        OK    
+14:01:12   npm                10.x                                10.9.8          OK    
+14:01:12   Paquetes Python    9 fijos                             9 coinciden     OK    
+14:01:12   Paquetes npm       12 fijos                            12 coinciden    OK    
+14:01:12   pip check          sin conflictos                      sin conflictos  OK    
+14:01:12   Importar paquetes  pandas, fastapi, pydantic, strands  importan        OK    
+14:01:12 
+Revisando desviaciones del stack...
+14:01:13 $ N:\Portafolio\DatosNFLconKiro\Hackaton-NFL-UNAM-2026\.venv\Scripts\python.exe -c import backend.main as m;assert hasattr(m,'app'), 'APP';assert any(getattr(r,'path','')=='/health' for r in m.app.routes), 'HEALTH'
+14:01:15 
+14:01:15     El proyecto sigue el stack del evento
+14:01:15 
+RESULTADO: TODO OK, puedes entregar.
+14:01:15 FIN con código de salida 0
