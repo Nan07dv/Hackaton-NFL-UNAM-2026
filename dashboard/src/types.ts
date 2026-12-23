@@ -16,8 +16,16 @@ export interface TeamStats {
   ints: number; fumblesLost: number; thirdAtt: number; thirdConv: number; successes: number; penalties: number; penaltyYards: number
 }
 export interface GameStats { home: TeamStats; away: TeamStats }
-export interface GameData { game: Game; players: Record<string, Player>; plays: Play[]; stats?: GameStats[]; tracks: Record<string, Track> }
-export interface ViewModel { game: Game; players: Record<string, Player>; play: Play; track: Track; frame: Frame; frameIdx: number; loc: LocaleStrategy; stats?: GameStats }
+// Eventos de un jugador en una jugada: solo viene lo que no es cero. key = 1 si fue una jugada clave para el jugador.
+export interface PlayerTotals {
+  att: number; comp: number; passYds: number; passTd: number; ints: number; sacked: number
+  tgt: number; rec: number; recYds: number; recTd: number; car: number; rushYds: number; rushTd: number
+  fd: number; third: number; expl: number; fumLost: number
+  sacks: number; intsMade: number; defTd: number; pressures: number; key: number
+}
+export type PlayerEvent = { id: number } & Partial<PlayerTotals>
+export interface GameData { game: Game; players: Record<string, Player>; plays: Play[]; stats?: GameStats[]; playerEvents?: PlayerEvent[][]; tracks: Record<string, Track> }
+export interface ViewModel { game: Game; players: Record<string, Player>; play: Play; track: Track; frame: Frame; frameIdx: number; loc: LocaleStrategy; stats?: GameStats; playerStats: Record<string, PlayerTotals> }
 
 export interface GameSummary { gameId: number; week: number; gameDate: string; gameTimeEastern: string; homeTeamAbbr: string; visitorTeamAbbr: string }
 

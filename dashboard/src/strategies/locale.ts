@@ -1,5 +1,7 @@
 // Strategies de idioma (patron Strategy): textos y formato de unidades para cada interfaz.
 import type { MetricId, Note } from '../analysis'
+import { allTd, efficiency, offenseTd, opportunities, performance, yards, type CriterionId, type QuestionId } from '../playerAnalysis'
+import type { PlayerTotals } from '../types'
 export type Lang = 'es' | 'en'
 type Key = 'week' | 'prev' | 'next' | 'play' | 'playResult' | 'passResult' | 'description' | 'yards'
   | 'direction' | 'right' | 'left' | 'offense' | 'defense' | 'box' | 'loading' | 'error' | 'games'
@@ -18,10 +20,28 @@ export interface AnalysisText {
   struggle: (team: string, reasons: string) => string
 }
 
+// Textos de las preguntas sobre jugadores y del ranking Player Impact
+export interface PlayerText {
+  title: string
+  subtitle: string
+  legend: string
+  others: string
+  question: Record<QuestionId, string>
+  detail: Record<QuestionId, (t: PlayerTotals) => string>
+  impactTitle: string
+  impactSubtitle: string
+  criterion: Record<CriterionId, string>
+  value: Record<CriterionId, (v: number, t: PlayerTotals, teamPlays: number) => string>
+}
+
+const pl = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
+const join = (xs: (string | false)[], sep = ' \u00b7 ') => xs.filter((x): x is string => x !== false).join(sep)
+
 export interface LocaleStrategy {
   code: Lang
   t: Record<Key, string>
   a: AnalysisText
+  p: PlayerText
   pass: Record<string, string>
   date: (d: string) => string // games.csv usa MM/DD/YYYY
   height: (h: string) => string // players.csv usa "6-1" (pies-pulgadas)
@@ -106,6 +126,57 @@ const es: LocaleStrategy = {
     })[id],
     struggle: (team, reasons) => `${team} parece tener m\u00e1s dificultades: va abajo en ${reasons}.`,
   },
+  p: {
+    title: '\u00bfQu\u00e9 jugador est\u00e1 siendo el m\u00e1s importante?',
+    subtitle: 'Acumulado hasta esta jugada. Solo hay jugadas de pase: los acarreos son scrambles del mariscal. Puntos de desempe\u00f1o: 1 por cada 25 yardas de pase o 10 de recepci\u00f3n o carrera, 4 por TD de pase, 6 por los dem\u00e1s TD, 0.5 por recepci\u00f3n, 3 por sack, 4 por intercepci\u00f3n y 0.5 por presi\u00f3n; restan 2 por intercepci\u00f3n lanzada o bal\u00f3n perdido.',
+    legend: 'Dorado: mejor desempe\u00f1o del equipo hasta esta jugada.',
+    others: 'Entre los dem\u00e1s jugadores',
+    question: {
+      standout: '\u00bfQui\u00e9n es el jugador m\u00e1s destacado del partido?',
+      impact: '\u00bfQui\u00e9n est\u00e1 generando m\u00e1s impacto ofensivo?',
+      opps: '\u00bfQu\u00e9 jugador est\u00e1 teniendo m\u00e1s oportunidades?',
+      efficiency: '\u00bfQui\u00e9n est\u00e1 aprovechando mejor sus oportunidades?',
+      turning: '\u00bfQu\u00e9 jugador ha cambiado el rumbo del partido?',
+    },
+    detail: {
+      standout: (t) => join([
+        t.att > 0 && `${t.passYds} yardas por pase (${t.comp}/${t.att})`, t.passTd > 0 && `${t.passTd} TD de pase`,
+        t.rec > 0 && `${t.recYds} yardas en ${pl(t.rec, 'recepci\u00f3n', 'recepciones')}`, t.recTd > 0 && `${t.recTd} TD de recepci\u00f3n`,
+        t.car > 0 && `${t.rushYds} yardas en ${pl(t.car, 'acarreo', 'acarreos')}`, t.rushTd > 0 && `${t.rushTd} TD por tierra`,
+        t.sacks > 0 && pl(t.sacks, 'sack', 'sacks'), t.intsMade > 0 && pl(t.intsMade, 'intercepci\u00f3n', 'intercepciones'),
+        t.pressures > 0 && pl(t.pressures, 'presi\u00f3n', 'presiones'), t.defTd > 0 && `${t.defTd} TD defensivo`,
+        t.ints > 0 && pl(t.ints, 'intercepci\u00f3n lanzada', 'intercepciones lanzadas'), t.fumLost > 0 && pl(t.fumLost, 'bal\u00f3n perdido', 'balones perdidos'),
+        `${performance(t).toFixed(1)} pts`,
+      ]),
+      impact: (t) => join([
+        `${yards(t)} yardas generadas`, t.fd > 0 && pl(t.fd, 'primer down', 'primeros downs'), offenseTd(t) > 0 && `${offenseTd(t)} TD`,
+      ]),
+      opps: (t) => join([
+        t.att > 0 && pl(t.att, 'pase intentado', 'pases intentados'), t.tgt > 0 && pl(t.tgt, 'target', 'targets'),
+        t.car > 0 && pl(t.car, 'acarreo', 'acarreos'),
+      ]),
+      efficiency: (t) => `${(efficiency(t) ?? 0).toFixed(1)} yardas por ${t.att > 0 ? 'pase intentado' : t.tgt > 0 ? 'target' : 'acarreo'} (${yards(t)} yardas en ${opportunities(t)})`,
+      turning: (t) => `${pl(t.key, 'jugada clave', 'jugadas clave')}: ${join([
+        allTd(t) > 0 && `${allTd(t)} TD`, t.third > 0 && pl(t.third, 'conversi\u00f3n de 3er down', 'conversiones de 3er down'),
+        t.expl > 0 && pl(t.expl, 'jugada de 20+ yardas', 'jugadas de 20+ yardas'), t.sacks > 0 && pl(t.sacks, 'sack', 'sacks'),
+        t.intsMade > 0 && pl(t.intsMade, 'intercepci\u00f3n', 'intercepciones'), t.ints > 0 && pl(t.ints, 'intercepci\u00f3n lanzada', 'intercepciones lanzadas'),
+        t.fumLost > 0 && pl(t.fumLost, 'bal\u00f3n perdido', 'balones perdidos'),
+      ], ', ')}`,
+    },
+    impactTitle: 'Player Impact',
+    impactSubtitle: 'Los 3 mejores de ambos equipos seg\u00fan cada criterio. La eficiencia pide al menos 8 pases (pasadores) o 4 oportunidades (los dem\u00e1s). La participaci\u00f3n no incluye a los pasadores, que intervienen en todas las jugadas.',
+    criterion: {
+      production: 'Mayor producci\u00f3n ofensiva', efficiency: 'Mayor eficiencia', keyPlays: 'M\u00e1s jugadas importantes',
+      participation: 'Mayor participaci\u00f3n en el ataque', performance: 'Mejor desempe\u00f1o',
+    },
+    value: {
+      production: (v, t) => join([`${v} yardas`, offenseTd(t) > 0 && `${offenseTd(t)} TD`]),
+      efficiency: (v) => `${v.toFixed(1)} yardas por oportunidad`,
+      keyPlays: (v) => pl(v, 'jugada clave', 'jugadas clave'),
+      participation: (v, t, plays) => `${t.tgt + t.car} de ${plays} jugadas (${Math.round(v)}%)`,
+      performance: (v) => `${v.toFixed(1)} pts`,
+    },
+  },
   pass: { C: 'Completo', I: 'Incompleto', S: 'Sack', IN: 'Intercepci\u00f3n', R: 'Scramble' },
   date: (d) => { const [m, day, y] = d.split('/'); return `${day}/${m}/${y}` },
   height: (h) => { const { ft, inch } = parseHeight(h); return `${Math.round((ft * 12 + inch) * 2.54)} cm` },
@@ -149,6 +220,57 @@ const en: LocaleStrategy = {
       thirdBad: `Struggles on third down: only ${v}% converted.`,
     })[id],
     struggle: (team, reasons) => `${team} seems to be having more trouble: trailing in ${reasons}.`,
+  },
+  p: {
+    title: 'Which player is being the most important?',
+    subtitle: 'Cumulative up to this play. Only pass plays exist: carries are quarterback scrambles. Performance points: 1 per 25 passing yards or 10 receiving or rushing yards, 4 per passing TD, 6 per other TD, 0.5 per reception, 3 per sack, 4 per interception and 0.5 per pressure; minus 2 per interception thrown or fumble lost.',
+    legend: 'Gold: the team\u2019s best performer up to this play.',
+    others: 'Among the other players',
+    question: {
+      standout: 'Who is the standout player of the game?',
+      impact: 'Who is generating the most offensive impact?',
+      opps: 'Which player is getting the most opportunities?',
+      efficiency: 'Who is making the best use of their opportunities?',
+      turning: 'Which player has changed the course of the game?',
+    },
+    detail: {
+      standout: (t) => join([
+        t.att > 0 && `${t.passYds} passing yards (${t.comp}/${t.att})`, t.passTd > 0 && pl(t.passTd, 'passing TD', 'passing TDs'),
+        t.rec > 0 && `${t.recYds} yards on ${pl(t.rec, 'reception', 'receptions')}`, t.recTd > 0 && pl(t.recTd, 'receiving TD', 'receiving TDs'),
+        t.car > 0 && `${t.rushYds} yards on ${pl(t.car, 'carry', 'carries')}`, t.rushTd > 0 && pl(t.rushTd, 'rushing TD', 'rushing TDs'),
+        t.sacks > 0 && pl(t.sacks, 'sack', 'sacks'), t.intsMade > 0 && pl(t.intsMade, 'interception', 'interceptions'),
+        t.pressures > 0 && pl(t.pressures, 'pressure', 'pressures'), t.defTd > 0 && pl(t.defTd, 'defensive TD', 'defensive TDs'),
+        t.ints > 0 && pl(t.ints, 'interception thrown', 'interceptions thrown'), t.fumLost > 0 && pl(t.fumLost, 'fumble lost', 'fumbles lost'),
+        `${performance(t).toFixed(1)} pts`,
+      ]),
+      impact: (t) => join([
+        `${yards(t)} yards generated`, t.fd > 0 && pl(t.fd, 'first down', 'first downs'), offenseTd(t) > 0 && pl(offenseTd(t), 'TD', 'TDs'),
+      ]),
+      opps: (t) => join([
+        t.att > 0 && pl(t.att, 'pass attempt', 'pass attempts'), t.tgt > 0 && pl(t.tgt, 'target', 'targets'),
+        t.car > 0 && pl(t.car, 'carry', 'carries'),
+      ]),
+      efficiency: (t) => `${(efficiency(t) ?? 0).toFixed(1)} yards per ${t.att > 0 ? 'pass attempt' : t.tgt > 0 ? 'target' : 'carry'} (${yards(t)} yards on ${opportunities(t)})`,
+      turning: (t) => `${pl(t.key, 'key play', 'key plays')}: ${join([
+        allTd(t) > 0 && pl(allTd(t), 'TD', 'TDs'), t.third > 0 && pl(t.third, 'third-down conversion', 'third-down conversions'),
+        t.expl > 0 && pl(t.expl, '20+ yard play', '20+ yard plays'), t.sacks > 0 && pl(t.sacks, 'sack', 'sacks'),
+        t.intsMade > 0 && pl(t.intsMade, 'interception', 'interceptions'), t.ints > 0 && pl(t.ints, 'interception thrown', 'interceptions thrown'),
+        t.fumLost > 0 && pl(t.fumLost, 'fumble lost', 'fumbles lost'),
+      ], ', ')}`,
+    },
+    impactTitle: 'Player Impact',
+    impactSubtitle: 'Top 3 of both teams for each criterion. Efficiency needs at least 8 passes (passers) or 4 opportunities (everyone else). Participation excludes passers, who are involved in every play.',
+    criterion: {
+      production: 'Highest offensive production', efficiency: 'Highest efficiency', keyPlays: 'Most key plays',
+      participation: 'Highest share of the offense', performance: 'Best performance',
+    },
+    value: {
+      production: (v, t) => join([`${v} yards`, offenseTd(t) > 0 && pl(offenseTd(t), 'TD', 'TDs')]),
+      efficiency: (v) => `${v.toFixed(1)} yards per opportunity`,
+      keyPlays: (v) => pl(v, 'key play', 'key plays'),
+      participation: (v, t, plays) => `${t.tgt + t.car} of ${plays} plays (${Math.round(v)}%)`,
+      performance: (v) => `${v.toFixed(1)} pts`,
+    },
   },
   pass: { C: 'Complete', I: 'Incomplete', S: 'Sack', IN: 'Interception', R: 'Scramble' },
   date: (d) => d,

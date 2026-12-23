@@ -2,7 +2,10 @@
 import { Fragment, type FC } from 'react'
 import { computeMetrics, computeVerdict, leader, offenseSummary, type Side as Side2 } from '../analysis'
 import { ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis } from 'recharts'
+import { bestPlayerId, teamPlaysOf } from '../playerAnalysis'
+import { posName, posRank } from '../positions'
 import { teamName } from '../teams'
+import { Importance, PlayerImpact } from './players'
 import type { ViewModel } from '../types'
 
 type Side = 'home' | 'away' | 'ball'
@@ -15,6 +18,7 @@ export const pointStrategies: Record<Side, PointStrategy> = {
 const dot = (s: PointStrategy) => (p: { cx?: number; cy?: number }) =>
   <circle cx={p.cx} cy={p.cy} r={s.r} fill={s.color} stroke="#fff" strokeWidth={0.5} />
 
+const teamColors = { home: pointStrategies.home.color, away: pointStrategies.away.color }
 const card = 'rounded-xl bg-slate-800 p-4'
 const label = 'text-xs uppercase text-slate-400'
 const DASH = '\u2014'
@@ -32,15 +36,6 @@ const Header: FC<{ vm: ViewModel }> = ({ vm }) => (
     </div>
   </section>
 )
-
-// Nombre completo de cada posicion (en ingles en ambos idiomas)
-const POSITIONS: Record<string, string> = {
-  QB: 'Quarterback', RB: 'Running Back', FB: 'Fullback', WR: 'Wide Receiver', TE: 'Tight End',
-  T: 'Tackle', G: 'Guard', C: 'Center', DE: 'Defensive End', DT: 'Defensive Tackle', NT: 'Nose Tackle',
-  OLB: 'Outside Linebacker', ILB: 'Inside Linebacker', MLB: 'Middle Linebacker', LB: 'Linebacker',
-  CB: 'Cornerback', FS: 'Free Safety', SS: 'Strong Safety', DB: 'Defensive Back',
-}
-const posName = (pos?: string) => (pos && POSITIONS[pos]) ?? pos
 
 interface Pt { x: number; y: number; jersey?: number; name?: string; pos?: string; color: string }
 // Tooltip: numero del jugador con el color de su equipo (el balon no muestra nada)
@@ -101,18 +96,23 @@ const TeamPanel: FC<{ vm: ViewModel; side: 'home' | 'away' }> = ({ vm, side }) =
   const scheme = p.possessionTeam === abbr
     ? `${loc.t.offense}: ${v(p.offenseFormation)}${SEP}${v(p.personnelO)}${SEP}${v(p.dropBackType)}`
     : `${loc.t.defense}: ${v(p.personnelD)}${SEP}${v(p.pff_passCoverage)} (${v(p.pff_passCoverageType)})${SEP}${loc.t.box}: ${v(p.defendersInBox)}`
+  // Lista fija durante todo el partido: todos los jugadores del equipo, ordenados por posicion y numero
+  const roster = Object.entries(vm.players)
+    .filter(([, pl]) => pl.team === abbr)
+    .sort(([ia, a], [ib, b]) => posRank(a.pos) - posRank(b.pos) || (a.jersey ?? 999) - (b.jersey ?? 999) || Number(ia) - Number(ib))
+  const best = bestPlayerId(vm.playerStats, vm.players, abbr, teamPlaysOf(vm.game, vm.stats))
   return (
     <section className={card}>
       <h3 className="mb-1 text-lg font-bold" style={{ color }}>{teamName(abbr)}</h3>
-      <div className="mb-2 text-sm text-slate-300">{scheme}</div>
+      <div className="mb-1 min-h-10 text-sm text-slate-300">{scheme}</div>
+      <div className="mb-2 text-xs text-yellow-400">{loc.p.legend}</div>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2">
-        {vm.track.ids.map((id, i) => {
-          if (vm.track.teams[i] !== abbr) return null
-          const pl = vm.players[String(id)]
-          if (!pl) return null
+        {roster.map(([id, pl]) => {
+          const gold = id === best
           return (
-            <div key={id} className="rounded-lg border-l-4 bg-slate-900 p-2 text-xs" style={{ borderColor: color }}>
-              <b className="text-sm">#{pl.jersey} {pl.name}</b><br />
+            <div key={id} className={`rounded-lg border-l-4 p-2 text-xs ${gold ? 'bg-yellow-900/40 ring-2 ring-yellow-400' : 'bg-slate-900'}`}
+              style={{ borderColor: color }}>
+              <b className="text-sm" style={gold ? { color: '#ffd700' } : undefined}>#{pl.jersey} {pl.name}</b><br />
               {posName(pl.pos)}<br />
               {loc.height(pl.height)}{SEP}{loc.weight(pl.weight)}<br />
               {pl.college}<br />
@@ -123,7 +123,6 @@ const TeamPanel: FC<{ vm: ViewModel; side: 'home' | 'away' }> = ({ vm, side }) =
     </section>
   )
 }
-
 // Analisis acumulado: quien domina, tabla de indicadores y descripcion del ataque de cada equipo
 const Dominance: FC<{ vm: ViewModel }> = ({ vm }) => {
   const { stats, game, play, loc } = vm
@@ -191,9 +190,12 @@ const Dominance: FC<{ vm: ViewModel }> = ({ vm }) => {
 }
 
 const Teams: FC<{ vm: ViewModel }> = ({ vm }) => (
-  <div className="grid grid-cols-2 gap-4"><TeamPanel vm={vm} side="home" /><TeamPanel vm={vm} side="away" /></div>
+  <div className="flex flex-col gap-4">
+    <div className="grid grid-cols-2 gap-4"><TeamPanel vm={vm} side="home" /><TeamPanel vm={vm} side="away" /></div>
+    <Importance vm={vm} colors={teamColors} />
+  </div>
 )
-
+const Impact: FC<{ vm: ViewModel }> = ({ vm }) => <PlayerImpact vm={vm} colors={teamColors} />
 // Para agregar o quitar una vista basta con editar estas listas.
 export const headerStrategy = Header
 export const sectionStrategies: { id: string; Component: FC<{ vm: ViewModel }> }[] = [
@@ -201,4 +203,5 @@ export const sectionStrategies: { id: string; Component: FC<{ vm: ViewModel }> }
   { id: 'results', Component: Results },
   { id: 'dominance', Component: Dominance },
   { id: 'teams', Component: Teams },
+  { id: 'impact', Component: Impact },
 ]

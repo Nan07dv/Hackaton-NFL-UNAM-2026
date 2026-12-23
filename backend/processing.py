@@ -7,6 +7,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from backend.player_events import FUMBLE_LOST, build_events
+
 DATA = Path(__file__).resolve().parent.parent / "data"
 GAME_ID = 2021090900
 
@@ -76,7 +78,6 @@ class PlaysStrategy(Strategy):
 COUNTERS = ["yards", "plays", "firstDowns", "possessions", "passAtt", "comp", "sacks", "ints",
             "fumblesLost", "thirdAtt", "thirdConv", "successes", "penalties", "penaltyYards"]
 SUCCESS_SHARE = {1: 0.4, 2: 0.6, 3: 1.0, 4: 1.0}  # fraccion de yardas por ganar que hace exitosa la jugada
-FUMBLE_LOST = re.compile(r"(?i:fumbles).*?(?i:recovered by) ([A-Z]{2,3})-")
 # Castigos aceptados: "PENALTY on TB-C.Davis, Defensive Holding, 5 yards" (los declinados/compensados van en minuscula)
 PENALTY = re.compile(r"PENALTY on ([A-Z]{2,3})(?:-[^,]*)?, [^,]*, (-?\d+) yards?")
 
@@ -128,6 +129,14 @@ class StatsStrategy(Strategy):
         return out
 
 
+class PlayerEventsStrategy(Strategy):
+    """Eventos por jugador en cada jugada (alineados con `plays`); el frontend los acumula hasta la jugada actual."""
+    key = "playerEvents"
+
+    def process(self, ctx):
+        return build_events(ctx["gameId"], game_plays(ctx), ctx["tracking"], ctx["players"], ctx["pff"])
+
+
 class TrackingStrategy(Strategy):
     """Por jugada: ids (0 = balon), equipos, direccion, frames [[x,y,s,a,o] por jugador] y eventos."""
     key = "tracks"
@@ -148,7 +157,7 @@ class TrackingStrategy(Strategy):
         return out
 
 
-STRATEGIES: list[Strategy] = [GameInfoStrategy(), RosterStrategy(), PlaysStrategy(), StatsStrategy(), TrackingStrategy()]
+STRATEGIES: list[Strategy] = [GameInfoStrategy(), RosterStrategy(), PlaysStrategy(), StatsStrategy(), PlayerEventsStrategy(), TrackingStrategy()]
 
 
 @lru_cache(maxsize=1)
@@ -156,7 +165,8 @@ def base_tables() -> dict:
     """CSV comunes a todos los juegos, se leen una sola vez."""
     return {"games": pd.read_csv(DATA / "games.csv"),
             "players": pd.read_csv(DATA / "players.csv"),
-            "plays": pd.read_csv(DATA / "plays.csv", na_values=["NA"])}
+            "plays": pd.read_csv(DATA / "plays.csv", na_values=["NA"]),
+            "pff": pd.read_csv(DATA / "pffScoutingData.csv", usecols=["gameId", "playId", "nflId", "pff_hit", "pff_hurry", "pff_sack"]).fillna(0)}
 
 
 def list_games() -> list[dict]:

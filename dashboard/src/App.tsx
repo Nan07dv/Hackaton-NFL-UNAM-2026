@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { headerStrategy as Header, sectionStrategies } from './strategies/display'
 import { localeStrategies, type Lang } from './strategies/locale'
 import { END_PAUSE_MS, FRAME_MS, stepStrategies } from './strategies/step'
+import { accumulate } from './playerAnalysis'
 import { teamName } from './teams'
 import type { GameData, GameSummary, ViewModel } from './types'
 
@@ -15,6 +16,7 @@ export default function App() {
   const [games, setGames] = useState<GameSummary[]>([])
   const [gameId, setGameId] = useState(2021090900)
   const loc = localeStrategies[lang]
+  const playerStats = useMemo(() => accumulate(data?.playerEvents, idx), [data, idx])
   const n = data?.plays.length ?? 0
   const len = data ? data.tracks[String(data.plays[idx].playId)].frames.length : 0
 
@@ -66,7 +68,7 @@ export default function App() {
   if (!data) return shell(<div className="p-6">{loc.t.loading}</div>)
   const play = data.plays[idx]
   const track = data.tracks[String(play.playId)]
-  const vm: ViewModel = { game: data.game, players: data.players, play, track, frameIdx, loc, stats: data.stats?.[idx], frame: track.frames[Math.min(frameIdx, track.frames.length - 1)] }
+  const vm: ViewModel = { game: data.game, players: data.players, play, track, frameIdx, loc, stats: data.stats?.[idx], playerStats, frame: track.frames[Math.min(frameIdx, track.frames.length - 1)] }
   const btn = 'rounded-lg bg-slate-700 px-4 py-2 disabled:opacity-40'
 
   return shell(
